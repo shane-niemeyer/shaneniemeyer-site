@@ -665,13 +665,13 @@ header.site { background: var(--surface); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Shane Niemeyer · Boulder County, Colorado</span>
-    <span><a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../providers/">For Providers</a></span>
+    <span><a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
   </div>
 </footer>
 
 <script>
 (function () {
-  var ROOT = '../', PAGES = ['home','doctrine','process','evidence','work','providers','story','writing','never-easy-never-hard','library','introduction','meet-people-where-they-are','exercises'];
+  var ROOT = '../', PAGES = ['home','doctrine','process','evidence','work','providers','story','writing','never-easy-never-hard','library','introduction','meet-people-where-they-are','exercises','privacy'];
   var legacy = (location.hash || '').slice(1);
   if (PAGES.indexOf(legacy) > -1) location.replace(ROOT + (legacy === 'home' ? '' : legacy + '/'));
 

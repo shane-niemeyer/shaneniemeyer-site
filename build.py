@@ -43,6 +43,8 @@ META = {
                      "Why no intervention reaches further than the pursuit of fitness through training."),
     "meet-people-where-they-are": ("Meet People Where They Are · The Niemeyer Method",
                                    "Locating the person, progressing the load, and periodizing for a lifetime of training."),
+    "privacy": ("Privacy · Shane Niemeyer",
+                "What this site collects, why, and what happens to it. Plain language, no fine print."),
     "exercises": ("Exercise Library · Shane Niemeyer",
                   "Every movement sits on a ladder, with a first rung anyone can stand on and a path to the top."),
 }
