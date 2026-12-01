@@ -34,7 +34,7 @@ META = {
     "story": ("Story · Shane Niemeyer",
               "From a prison cell to the lava fields of Kona. How far one human being can come, and what it takes."),
     "writing": ("Writing · Shane Niemeyer",
-                "One idea a week: a principle from the doctrine, the science behind it, and what it looks like on the floor."),
+                "One idea a week: a principle from the doctrine, the science behind it, and what it looks like in practice."),
     "never-easy-never-hard": ("Never truly easy. Never truly hard. · Shane Niemeyer",
                               "Most people train in the middle. It feels productive. It keeps them stuck."),
     "library": ("The Library · Shane Niemeyer",
