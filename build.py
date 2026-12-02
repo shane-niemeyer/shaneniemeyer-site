@@ -43,12 +43,17 @@ META = {
                      "Why no intervention reaches further than the pursuit of fitness through training."),
     "meet-people-where-they-are": ("Meet People Where They Are · The Niemeyer Method",
                                    "Locating the person, progressing the load, and periodizing for a lifetime of training."),
+    "welcome": ("You're in · Shane Niemeyer",
+                "You're subscribed to Shane Niemeyer's weekly email."),
     "privacy": ("Privacy · Shane Niemeyer",
                 "What this site collects, why, and what happens to it. Plain language, no fine print."),
     "exercises": ("Exercise Library · Shane Niemeyer",
                   "Every movement sits on a ladder, with a first rung anyone can stand on and a path to the top."),
 }
 ARTICLES = {"never-easy-never-hard", "introduction", "meet-people-where-they-are"}
+
+
+NOINDEX = {"welcome"}  # pages kept out of search and the sitemap
 
 
 def path_of(name):
@@ -145,7 +150,8 @@ def build(theme, out):
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page(name, views[name], root, canonical, title, desc,
-                         "article" if name in ARTICLES else "website"))
+                         "article" if name in ARTICLES else "website",
+                         noindex=(name in NOINDEX)))
 
     nf = ('<div class="view" data-view="404">\n  <section class="hero moment"><div class="wrap"><div class="copy">\n'
           '    <p class="eyebrow">404</p>\n    <h1>Nothing here.</h1>\n'
@@ -159,7 +165,7 @@ def build(theme, out):
     today = date.today().isoformat()
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        for n in names:
+        for n in [n for n in names if n not in NOINDEX]:
             f.write("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n" % (SITE, path_of(n), today))
         f.write("</urlset>\n")
     with open(os.path.join(out, "robots.txt"), "w") as f:
