@@ -608,7 +608,7 @@ header.site { background: var(--surface); }
 
 <script>
 (function () {
-  var ROOT = '../', PAGES = ['home','doctrine','process','evidence','work','providers','story','writing','never-easy-never-hard','library','introduction','meet-people-where-they-are','exercises','privacy'];
+  var ROOT = '../', PAGES = ['home','doctrine','process','evidence','work','providers','story','writing','never-easy-never-hard','library','introduction','meet-people-where-they-are','exercises','privacy','welcome'];
   var legacy = (location.hash || '').slice(1);
   if (PAGES.indexOf(legacy) > -1) location.replace(ROOT + (legacy === 'home' ? '' : legacy + '/'));
 
@@ -664,18 +664,34 @@ header.site { background: var(--surface); }
     });
   });
 
+  var KIT_URL = 'https://app.kit.com/forms/10271778/subscriptions';
   Array.prototype.slice.call(document.querySelectorAll('form.subscribe')).forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var st = f.querySelector('.form-status');
-      if (!validEmail(f.elements.email.value.trim())) { st.textContent = 'Enter a valid email address.'; return; }
+      var email = f.elements.email_address.value.trim();
+      if (!validEmail(email)) { st.textContent = 'Enter a valid email address.'; return; }
       var btn = f.querySelector('button[type=submit]');
+      function done() {
+        f.reset();
+        st.textContent = 'Almost there. Check your inbox for an email from Shane Niemeyer and click to confirm. If it isn’t there, check spam.';
+      }
+      if (f.elements['bot-field'] && f.elements['bot-field'].value) { done(); return; }
       btn.disabled = true; st.textContent = 'Signing you up…';
-      send(f).then(function () {
-        f.reset(); st.textContent = 'You\'re in. The first letter is on its way soon.';
-      }).catch(function () {
-        st.textContent = 'That didn\'t go through. Try again in a minute.';
-      }).then(function () { btn.disabled = false; });
+      var body = new URLSearchParams({ email_address: email }).toString();
+      fetch(KIT_URL, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || j.status === 'failed') { var er = new Error('rejected'); er.rejected = true; throw er; }
+          });
+        })
+        .catch(function (err) {
+          if (err && err.rejected) throw err;
+          return fetch(KIT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+        })
+        .then(done)
+        .catch(function () { st.textContent = 'That didn’t go through. Try again in a minute.'; })
+        .then(function () { btn.disabled = false; });
     });
   });
 })();
