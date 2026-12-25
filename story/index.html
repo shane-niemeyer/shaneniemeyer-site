@@ -202,7 +202,7 @@ nav.primary a[aria-current="page"] { color: var(--ink); background: var(--chip);
 
 /* principle list */
 .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
-.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; min-width: 0; }
+.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
 @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
 
 /* ways in */
@@ -524,13 +524,13 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="../story/" data-nav="story" aria-current="page">Story</a></li>
         <li><a href="../doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="../process/" data-nav="process">Process</a></li>
         <li><a href="../library/" data-nav="library">Library</a></li>
         <li><a href="../writing/" data-nav="writing">Writing</a></li>
         <li><a href="../work/" data-nav="work">Work with Shane</a></li>
         <li><a href="../providers/" data-nav="providers">For Providers</a></li>
-        <li><a href="../story/" data-nav="story" aria-current="page">Story</a></li>
       </ul>
     </nav>
   </div>

@@ -202,7 +202,7 @@ nav.primary a[aria-current="page"] { color: var(--ink); background: var(--chip);
 
 /* principle list */
 .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
-.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; min-width: 0; }
+.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
 @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
 
 /* ways in */
@@ -524,13 +524,13 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="../story/" data-nav="story">Story</a></li>
         <li><a href="../doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="../process/" data-nav="process">Process</a></li>
         <li><a href="../library/" data-nav="library" aria-current="page">Library</a></li>
         <li><a href="../writing/" data-nav="writing">Writing</a></li>
         <li><a href="../work/" data-nav="work">Work with Shane</a></li>
         <li><a href="../providers/" data-nav="providers">For Providers</a></li>
-        <li><a href="../story/" data-nav="story">Story</a></li>
       </ul>
     </nav>
   </div>
@@ -636,12 +636,12 @@ header.site { background: var(--surface); }
       <p>So the plan steps up in deliberate increments, adds strength work that loads the tendons and joints heavily enough to adapt, and never asks the body for a sudden leap it hasn't earned.</p>
 
       <h2 id="m-period">Periodization: planned waves of work and recovery</h2>
-      <p>Without structure and a plan, there is, inherently, less achievement. Most people do what is convenient, or what they feel like on the day. They lack objectivity. Periodization is the answer: training organized in planned waves, so that work and recovery each arrive on purpose.</p>
+      <p>Without structure and a plan, there is, inherently, less achievement. Most of us do what is convenient, or what we feel like on the day. We lack objectivity. Periodization is the answer: training organized in planned waves, so that work and recovery each arrive on purpose.</p>
       <p>In practice, it looks like this:</p>
       <ul>
         <li><strong>Build, then back off.</strong> Volume and intensity rise over two to four weeks. Then comes a recovery week, cutting both by around 50%. Most people rest every third or fourth week; athletes often go four or five.</li>
         <li><strong>Weight the aerobic side.</strong> The ACSM minimums are a floor, and probably still not enough: 150 minutes of aerobic work and two days of strength each week. I want people working toward 3 to 5 hours of aerobic training, with about 80% of the total load aerobic.</li>
-        <li><strong>Make easy easy and hard hard.</strong> Most people lack polarity. They never truly recover, so they never get the benefits of true aerobic states, and they never truly go hard, so they never train the top end of the bioenergetic continuum. Most of the work should be genuinely easy, with intervals two days a week.</li>
+        <li><strong>Make easy easy and hard hard.</strong> Most of us lack polarity. We never truly recover, so we never get the benefits of true aerobic states, and we never truly go hard, so we never train the top end of the bioenergetic continuum. Most of the work should be genuinely easy, with intervals two days a week.</li>
         <li><strong>Keep changing the variables.</strong> Training type, exercise selection, intensity, modality and duration are all levers. We move them on purpose.</li>
       </ul>
       <p>The research supports each piece. Across 18 studies, periodized strength training produced greater maximal strength than the same training without periodization, and programs that varied the load from day to day beat simple linear plans (<a class="c" href="https://www.fisiologiadelejercicio.com/wp-content/uploads/2017/05/Comparison-of-Periodized-and-Non-Periodized-Resistance.pdf" target="_blank" rel="noopener">Williams et al., 2017</a>). In well-trained endurance athletes, polarized training produced the largest gains in VO2peak, 11.7%, while more threshold work or more volume added nothing (<a class="c" href="https://frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00033/text" target="_blank" rel="noopener">Stöggl &amp; Sperlich, 2014</a>). In type 2 diabetes, only the combination of aerobic and strength training significantly lowered blood sugar (<a class="c" href="https://www.sciencedaily.com/releases/2010/11/101123174340.htm" target="_blank" rel="noopener">Church et al., 2010</a>).</p>
@@ -682,7 +682,7 @@ header.site { background: var(--surface); }
       <a class="next-card" href="../never-easy-never-hard/">
         <span class="eyebrow">Next</span>
         <h3>Never truly easy. Never truly hard.</h3>
-        <span class="muted">Most people train in the middle. It feels productive. It keeps them stuck.</span>
+        <span class="muted">Most of us train in the middle. It feels productive. It keeps us stuck.</span>
         <span class="go">Read →</span>
       </a>
 

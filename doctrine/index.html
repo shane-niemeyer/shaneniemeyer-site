@@ -202,7 +202,7 @@ nav.primary a[aria-current="page"] { color: var(--ink); background: var(--chip);
 
 /* principle list */
 .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
-.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; min-width: 0; }
+.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
 @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
 
 /* ways in */
@@ -524,13 +524,13 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="../story/" data-nav="story">Story</a></li>
         <li><a href="../doctrine/" data-nav="doctrine" aria-current="page">Doctrine</a></li>
         <li><a href="../process/" data-nav="process">Process</a></li>
         <li><a href="../library/" data-nav="library">Library</a></li>
         <li><a href="../writing/" data-nav="writing">Writing</a></li>
         <li><a href="../work/" data-nav="work">Work with Shane</a></li>
         <li><a href="../providers/" data-nav="providers">For Providers</a></li>
-        <li><a href="../story/" data-nav="story">Story</a></li>
       </ul>
     </nav>
   </div>
@@ -557,6 +557,7 @@ header.site { background: var(--surface); }
       <article><h3>Body and mind are one system</h3><p>Our psychological states and our physical states shape each other. Training is one of the few truly transformative processes available in the human experience. It changes not just what we can do, but who we are.</p></article>
       <article><h3>See the target</h3><p>We cannot hit a target we cannot see. We define, in as much detail as possible, how you want your body to look, feel and function, and then step into that picture. The clearer and more felt the vision, the more naturally the daily work follows.</p></article>
       <article><h3>No hacks. No shortcuts.</h3><p>Some strategies simply work better than others, and we use the ones the evidence supports. The rest is the work itself, and the work is what transforms us.</p></article>
+      <article><h3>Thank God for the work</h3><p>Voluntary struggle transforms us. Capability is a field with a fence line, and we push that fence back by challenging ourselves. Several times a year, we stretch past the place where we would usually stop. It is calculated, and it is hard. Without it, we stagnate and we shrink. We become more through the things that we do.</p></article>
     </div>
   </div></section>
 

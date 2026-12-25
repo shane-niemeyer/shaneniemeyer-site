@@ -202,7 +202,7 @@ nav.primary a[aria-current="page"] { color: var(--ink); background: var(--chip);
 
 /* principle list */
 .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
-.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; min-width: 0; }
+.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
 @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
 
 /* ways in */
@@ -524,13 +524,13 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="../story/" data-nav="story">Story</a></li>
         <li><a href="../doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="../process/" data-nav="process" aria-current="page">Process</a></li>
         <li><a href="../library/" data-nav="library">Library</a></li>
         <li><a href="../writing/" data-nav="writing">Writing</a></li>
         <li><a href="../work/" data-nav="work">Work with Shane</a></li>
         <li><a href="../providers/" data-nav="providers">For Providers</a></li>
-        <li><a href="../story/" data-nav="story">Story</a></li>
       </ul>
     </nav>
   </div>
@@ -588,9 +588,9 @@ header.site { background: var(--surface); }
       <p class="when">Every session</p>
       <div class="body">
         <h2>Structure, objectivity and polarity</h2>
-        <p class="measure">Without structure and a plan, there is also, inherently, less achievement. Most people do what is convenient, or what they feel like on the day. They lack objectivity. Much of this work is about continually manipulating the acute variables: training type, exercise selection, intensity, modality and duration.</p>
-        <p class="pull measure">Many people lack polarity in their training. They never truly recover, and they never truly go hard.</p>
-        <p class="measure">So they never get the benefits of true aerobic states, and they are never able to train the top end of the bioenergetic continuum. When well-trained endurance athletes were randomly assigned to four approaches, polarized training produced the greatest gains in most key measures of endurance, including VO2peak. And people whose strength training was directly supervised progressed their loads faster and gained more strength than those who followed the identical program alone.</p>
+        <p class="measure">Without structure and a plan, there is also, inherently, less achievement. Most of us do what is convenient, or what we feel like on the day. We lack objectivity. Much of this work is about continually manipulating the acute variables: training type, exercise selection, intensity, modality and duration.</p>
+        <p class="pull measure">Many of us lack polarity in our training. We never truly recover, and we never truly go hard.</p>
+        <p class="measure">So we never get the benefits of true aerobic states, and we are never able to train the top end of the bioenergetic continuum. When well-trained endurance athletes were randomly assigned to four approaches, polarized training produced the greatest gains in most key measures of endurance, including VO2peak. And people whose strength training was directly supervised progressed their loads faster and gained more strength than those who followed the identical program alone.</p>
         <p class="cite-line">Stöggl &amp; Sperlich, Frontiers in Physiology, 2014 · Mazzetti et al., Medicine &amp; Science in Sports &amp; Exercise, 2000</p>
       </div>
     </div>

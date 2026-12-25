@@ -202,7 +202,7 @@ nav.primary a[aria-current="page"] { color: var(--ink); background: var(--chip);
 
 /* principle list */
 .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
-.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; min-width: 0; }
+.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
 @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
 
 /* ways in */
@@ -524,13 +524,13 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="story/" data-nav="story">Story</a></li>
         <li><a href="doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="process/" data-nav="process">Process</a></li>
         <li><a href="library/" data-nav="library">Library</a></li>
         <li><a href="writing/" data-nav="writing">Writing</a></li>
         <li><a href="work/" data-nav="work">Work with Shane</a></li>
         <li><a href="providers/" data-nav="providers">For Providers</a></li>
-        <li><a href="story/" data-nav="story">Story</a></li>
       </ul>
     </nav>
   </div>
@@ -545,7 +545,7 @@ header.site { background: var(--surface); }
       <div class="copy">
         <p class="eyebrow">Strength &amp; conditioning coach · Boulder County, Colorado</p>
         <h1>Training is the process of health.</h1>
-        <p class="lead measure">Training is not “working out.” It is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness, which are among the strongest predictors of health and longevity.</p>
+        <p class="lead measure">We reclaim lost capability and develop latent potential. This is the work of transformation. Truly. This work changes who we are, largely by changing what we are capable of.</p>
         <div class="actions">
           <a class="btn primary" href="process/">See how we work</a>
           <a class="btn ghost" href="work/">Work with Shane</a>
@@ -558,7 +558,7 @@ header.site { background: var(--surface); }
     <div class="wrap quote">
       <blockquote>“A healthy man wants a thousand things. A sick man wants only one.”</blockquote>
       <cite>Proverb</cite>
-      <p class="lead measure">Health and wellbeing is a process, and fitness is the absolute bedrock of that process. We reclaim lost capability and develop latent potential. This is the work of transformation. Truly. This work changes who we are, largely by changing what we are capable of.</p>
+      <p class="lead measure">Health and wellbeing is a process, and fitness is the absolute bedrock of that process. Training is not “working out.” It is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness, which are among the strongest predictors of health and longevity.</p>
     </div>
   </section>
 
@@ -621,10 +621,23 @@ header.site { background: var(--surface); }
           <ol class="arc">
             <li><span class="t">Day one</span>Over 300 pounds. VO2 in the lowest quintile.</li>
             <li><span class="t">The shift</span>Injury-free, so the training volume could keep climbing.</li>
-            <li><span class="t">Under a year</span>Running. Open-water swims. Routine bike rides of over two hours. Fitness, by my estimate, close to the 80th percentile.</li>
+            <li><span class="t">Under a year</span>Running. Open-water swims. Routine bike rides of over two hours.</li>
           </ol>
           <p class="said">“One of the most significant transformations I've ever seen.”</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface moment">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">The story</p>
+        <h2>From a prison cell to the lava fields of Kona.</h2>
+      </div>
+      <div class="stack">
+        <p class="lead">I understand, more deeply than most, how unwell a human being can be. I also know how far one can come.</p>
+        <div class="actions"><a class="btn ghost" href="story/">Read the story</a></div>
       </div>
     </div>
   </section>
@@ -685,7 +698,7 @@ header.site { background: var(--surface); }
         <a class="latest" href="never-easy-never-hard/">
           <span class="eyebrow">Latest</span>
           <h3>Never truly easy. Never truly hard.</h3>
-          <span class="muted">Most people train in the middle. It feels productive. It keeps them stuck.</span>
+          <span class="muted">Most of us train in the middle. It feels productive. It keeps us stuck.</span>
           <span class="go">Read →</span>
         </a>
         <form class="subscribe" action="https://app.kit.com/forms/10271778/subscriptions" method="POST" novalidate><p class="sr" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -709,21 +722,10 @@ header.site { background: var(--surface); }
         <a href="work/"><h3>Retreats</h3><p class="muted">Co-led with Dr. Jill Carnahan. Spring 2027.</p><span class="go">Retreats →</span></a>
         <a href="work/"><h3>Speaking</h3><p class="muted">How far a human being can come, and what it takes.</p><span class="go">Speaking →</span></a>
       </div>
+      <div class="actions" style="margin-top:1.75rem"><a class="btn ghost" href="providers/">For healthcare providers</a></div>
     </div>
   </section>
 
-  <section class="band surface moment">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">The story</p>
-        <h2>From a prison cell to the lava fields of Kona.</h2>
-      </div>
-      <div class="stack">
-        <p class="lead">I understand, more deeply than most, how unwell a human being can be. I also know how far one can come.</p>
-        <div class="actions"><a class="btn ghost" href="story/">Read the story</a><a class="btn ghost" href="providers/">For healthcare providers</a></div>
-      </div>
-    </div>
-  </section>
 </div>
 
 </main>

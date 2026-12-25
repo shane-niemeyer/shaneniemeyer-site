@@ -202,7 +202,7 @@ nav.primary a[aria-current="page"] { color: var(--ink); background: var(--chip);
 
 /* principle list */
 .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
-.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; min-width: 0; }
+.principles article { padding-block: 22px; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
 @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
 
 /* ways in */
@@ -524,13 +524,13 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="../story/" data-nav="story">Story</a></li>
         <li><a href="../doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="../process/" data-nav="process">Process</a></li>
         <li><a href="../library/" data-nav="library" aria-current="page">Library</a></li>
         <li><a href="../writing/" data-nav="writing">Writing</a></li>
         <li><a href="../work/" data-nav="work">Work with Shane</a></li>
         <li><a href="../providers/" data-nav="providers">For Providers</a></li>
-        <li><a href="../story/" data-nav="story">Story</a></li>
       </ul>
     </nav>
   </div>
@@ -585,7 +585,7 @@ header.site { background: var(--surface); }
 
       <h2 id="i-training">What training is, and what it is not</h2>
       <p>None of those results came from working out. They came from training.</p>
-      <p>Working out is what most people do. They do what is convenient, or what they feel like on the day. They lack objectivity, and without structure and a plan there is, inherently, less achievement. Training is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness. It starts from where a person actually is, and it is aimed at where they want to be. We cannot hit a target we cannot see.</p>
+      <p>Working out is what most of us do. We do what is convenient, or what we feel like on the day. We lack objectivity, and without structure and a plan there is, inherently, less achievement. Training is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness. It starts from where a person actually is, and it is aimed at where they want to be. We cannot hit a target we cannot see.</p>
       <p>The difference is not semantic. In type 2 diabetes, across 47 trials and 8,538 people, structured exercise training lowered blood sugar meaningfully. Advice to be physically active, on its own, did not change it at all (<a class="c" href="https://www.globalfamilydoctor.com/Resources/A-Ztopiclisting/JournalWatch/Structuredexerciseregimensandglycemiccontrolindiabetics.aspx" target="_blank" rel="noopener">Umpierre et al., 2011</a>). People who seem not to respond to training usually haven't had the right dose. In one trial, 69% of people training once a week failed to improve their fitness. When the non-responders added two sessions a week, every one of them responded (<a class="c" href="https://folia.unifr.ch/global/documents/21534" target="_blank" rel="noopener">Montero &amp; Lundby, 2017</a>).</p>
       <p>And there is no age at which it stops working. Nursing-home residents aged 86 to 96 gained an average of 174% in leg strength after eight weeks of heavy training (<a class="c" href="https://pubmed.ncbi.nlm.nih.gov/2342214/" target="_blank" rel="noopener">Fiatarone et al., 1990</a>).</p>
       <p>Training asks something of us. It's both an exercise of self-denial, which carries a multitude of benefits, and with each session we complete there's an accomplishment that we couldn't have any other way. That accomplishment compounds.</p>

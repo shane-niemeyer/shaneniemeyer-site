@@ -36,7 +36,7 @@ META = {
     "writing": ("Writing · Shane Niemeyer",
                 "One idea a week: a principle from the doctrine, the science behind it, and what it looks like in practice."),
     "never-easy-never-hard": ("Never truly easy. Never truly hard. · Shane Niemeyer",
-                              "Most people train in the middle. It feels productive. It keeps them stuck."),
+                              "Most of us train in the middle. It feels productive. It keeps us stuck."),
     "library": ("The Library · Shane Niemeyer",
                 "From the cell to the whole human being. The book, the modules and the exercise library: how training transforms us, with the evidence behind every claim."),
     "introduction": ("Introduction: Training Is the Process of Health · Shane Niemeyer",
