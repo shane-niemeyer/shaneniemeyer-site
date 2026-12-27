@@ -50,3 +50,9 @@ header.site { background: var(--surface); }
 .brand::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 6px; background: var(--accent); vertical-align: 2px; }
 .record { border-top-color: var(--accent); }
 .btn.primary:hover { filter: brightness(1.08); }
+
+/* the weekly signup page: keep the email box in view on a phone */
+.hero.moment h1.weekly-h { font-size: clamp(2.2rem, 6.4vw, 3.9rem); }
+[data-view="weekly"] .hero.moment { padding-block: clamp(40px, 7vw, 88px); }
+[data-view="weekly"] .subscribe { padding: 0; border: 0; background: none; }
+[data-view="weekly"] .sub-row input { background: #211C18; border-color: #5A4F46; }
