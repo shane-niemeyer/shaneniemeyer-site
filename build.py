@@ -36,7 +36,7 @@ META = {
     "writing": ("Writing · Shane Niemeyer",
                 "One idea a week: a principle from the doctrine, the science behind it, and what it looks like in practice."),
     "capable": ("Capable · Shane Niemeyer",
-                "When we reclaim what we've lost, it changes who we are. A standard for the new year: once every six weeks, do something that stretches you."),
+                "When we reclaim what's been lost, it changes who we are. A standard for the new year: once every six weeks, do something that stretches you."),
     "never-easy-never-hard": ("Never truly easy. Never truly hard. · Shane Niemeyer",
                               "Most of us train in the middle. It feels productive. It keeps us stuck."),
     "library": ("The Library · Shane Niemeyer",
