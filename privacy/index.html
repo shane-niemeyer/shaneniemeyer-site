@@ -282,6 +282,15 @@ form.contact { display: grid; gap: 14px; background: var(--surface); border: 1px
 .checklist li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .checklist li strong { font-family: var(--display); font-weight: 700; }
 
+/* how we start: four steps in order */
+.starts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: st; }
+.starts li { counter-increment: st; border-top: 3px solid var(--accent); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.starts li::before { content: counter(st); font-family: var(--display); font-stretch: 120%; font-weight: 850; font-size: 1.7rem; line-height: 1; color: var(--accent); }
+@media (max-width: 920px) { .starts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .starts { grid-template-columns: 1fr; } }
+.lead-offer { grid-column: 1 / -1; border-top: 3px solid var(--accent); }
+#start { scroll-margin-top: 96px; }
+
 /* start-here ramp */
 .ramp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ramp div { border-top: 3px solid var(--accent); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
@@ -524,12 +533,12 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="../work/" data-nav="work">Coaching</a></li>
         <li><a href="../story/" data-nav="story">Story</a></li>
         <li><a href="../doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="../process/" data-nav="process">Process</a></li>
         <li><a href="../library/" data-nav="library">Library</a></li>
         <li><a href="../writing/" data-nav="writing">Writing</a></li>
-        <li><a href="../work/" data-nav="work">Work with Shane</a></li>
         <li><a href="../providers/" data-nav="providers">For Providers</a></li>
       </ul>
     </nav>
@@ -543,17 +552,17 @@ header.site { background: var(--surface); }
   <section class="page-head"><div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h1>What this site collects, and why.</h1>
-    <p class="lead measure">Plain language, no fine print. Last updated November 30, 2026.</p>
+    <p class="lead measure">Plain language, no fine print. Last updated December 26, 2026.</p>
   </div></section>
 
   <section class="band"><div class="wrap">
     <ul class="checklist measure">
-      <li><strong>What I collect</strong><span class="muted">If you send a message through the contact form: your name, your email and what you write. If you sign up for the weekly email: your email address. That's all. There are no accounts, no payments, no tracking cookies and no analytics on this site.</span></li>
+      <li><strong>What I collect</strong><span class="muted">If you send a message through the contact form: your name, your email, what you write, and your phone number, town and training times if you give them. If you sign up for the weekly email: your email address. That's all. There are no accounts, no payments, no tracking cookies and no analytics on this site.</span></li>
       <li><strong>Why</strong><span class="muted">To answer you, and to send the weekly email you asked for. Nothing else.</span></li>
       <li><strong>Who handles it</strong><span class="muted">The site is hosted by Netlify, which receives form messages and passes them to me. The weekly email is sent through Kit, which keeps the subscriber list. The site's fonts load from Google Fonts.</span></li>
       <li><strong>What I never do</strong><span class="muted">Sell, rent or trade your information. Ever.</span></li>
       <li><strong>Leaving the list</strong><span class="muted">Every email has a one-click unsubscribe link at the bottom.</span></li>
-      <li><strong>Your information, your call</strong><span class="muted">To see, correct or delete anything I have about you, send a note through the <a href="../work/">contact form</a>.</span></li>
+      <li><strong>Your information, your call</strong><span class="muted">To see, correct or delete anything I have about you, send a note through the <a href="../work/#start">contact form</a>.</span></li>
       <li><strong>Health details</strong><span class="muted">Please don't send medical records or test results through the contact form. We'll go over that together, in person.</span></li>
     </ul>
   </div></section>
@@ -564,7 +573,7 @@ header.site { background: var(--surface); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Shane Niemeyer · Boulder County, Colorado</span>
-    <span><a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
+    <span><a href="../work/">Coaching</a> · <a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
   </div>
 </footer>
 
@@ -612,6 +621,8 @@ header.site { background: var(--surface); }
       var t = document.getElementById(a.getAttribute('data-jump'));
       if (!t) return;
       e.preventDefault();
+      var want = a.getAttribute('data-interest'), sel = document.getElementById('c-interest');
+      if (want && sel) sel.value = want;
       t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });

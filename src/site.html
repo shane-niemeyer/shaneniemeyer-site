@@ -262,6 +262,15 @@ form.contact { display: grid; gap: 14px; background: var(--surface); border: 1px
 .checklist li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .checklist li strong { font-family: var(--display); font-weight: 700; }
 
+/* how we start: four steps in order */
+.starts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: st; }
+.starts li { counter-increment: st; border-top: 3px solid var(--accent); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.starts li::before { content: counter(st); font-family: var(--display); font-stretch: 120%; font-weight: 850; font-size: 1.7rem; line-height: 1; color: var(--accent); }
+@media (max-width: 920px) { .starts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .starts { grid-template-columns: 1fr; } }
+.lead-offer { grid-column: 1 / -1; border-top: 3px solid var(--accent); }
+#start { scroll-margin-top: 96px; }
+
 /* start-here ramp */
 .ramp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ramp div { border-top: 3px solid var(--accent); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
@@ -449,12 +458,12 @@ footer.site a { color: var(--muted); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="#work" data-nav="work">Coaching</a></li>
         <li><a href="#story" data-nav="story">Story</a></li>
         <li><a href="#doctrine" data-nav="doctrine">Doctrine</a></li>
         <li><a href="#process" data-nav="process">Process</a></li>
         <li><a href="#library" data-nav="library">Library</a></li>
         <li><a href="#writing" data-nav="writing">Writing</a></li>
-        <li><a href="#work" data-nav="work">Work with Shane</a></li>
         <li><a href="#providers" data-nav="providers">For Providers</a></li>
       </ul>
     </nav>
@@ -468,49 +477,31 @@ footer.site a { color: var(--muted); }
   <section class="hero moment">
     <div class="wrap grid">
       <div class="copy">
-        <p class="eyebrow">Strength &amp; conditioning coach · Boulder County, Colorado</p>
-        <h1>Training is the process of health.</h1>
-        <p class="lead measure">We reclaim lost capability and develop latent potential. This is the work of transformation. Truly. This work changes who we are, largely by changing what we are capable of.</p>
+        <p class="eyebrow">Strength &amp; conditioning · Personal training · Boulder County, Colorado</p>
+        <h1>What do you want to be capable of?</h1>
+        <p class="lead measure">When we change what we are capable of, we change the world that is available to us.</p>
+        <p class="measure">We begin where you are. We reclaim lost capability and develop latent potential. This is the work of transformation. Truly.</p>
         <div class="actions">
-          <a class="btn primary" href="#process">See how we work</a>
-          <a class="btn ghost" href="#work">Work with Shane</a>
+          <a class="btn primary" href="#work/start">Start a conversation</a>
+          <a class="btn ghost" href="#work">See the coaching</a>
         </div>
       </div>
     </div>
   </section>
 
   <section class="band surface">
-    <div class="wrap quote">
-      <blockquote>“A healthy man wants a thousand things. A sick man wants only one.”</blockquote>
-      <cite>Proverb</cite>
-      <p class="lead measure">Health and wellbeing is a process, and fitness is the absolute bedrock of that process. Training is not “working out.” It is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness, which are among the strongest predictors of health and longevity.</p>
+    <div class="wrap stack-lg">
+      <div class="record">
+        <div><span class="num">20+</span><span class="what">years as a strength and conditioning coach</span></div>
+        <div><span class="num">5×</span><span class="what">Ironman World Championship qualifier, Kona</span></div>
+        <div><span class="num">9:16</span><span class="what">fastest Ironman, Ironman Texas</span></div>
+        <div><span class="num" style="font-size:clamp(1rem,1.75vw,1.45rem);line-height:1.5;white-space:nowrap;font-stretch:100%">CSCS · PES · CES</span><span class="what">certifications</span></div>
+      </div>
+      <p class="lead measure">Professional and college athletes. People in their late 80s living with dementia. Cancer patients. People who have lost hundreds of pounds. The same principles, applied across the whole range of the human condition.</p>
     </div>
   </section>
 
-  <section class="band moment">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Whatever your age. Wherever you are.</p>
-        <h2>Set it down.</h2>
-        <p class="lead">What you fear. What you think you can or can't do. Who you've been told you are.</p>
-      </div>
-      <div class="stack-lg">
-        <p class="measure">The past matters only insofar as it informs where we begin. It tells us where you're starting. It doesn't tell us who you are.</p>
-        <p class="lead">The only thing that matters is now, and what's next.</p>
-        <p class="measure">This is the story of your life, and it's being written right now. You're the author. You can edit it. You can develop the main character. You can cut the old stories that aren't serving the plot.</p>
-        <p class="measure"><strong>So let's start with who you could become.</strong> How do you want to feel? How do you want your body to look, feel and move? What do you want your life to look like a year from now? Let your imagination run. That picture is what pulls you forward.</p>
-        <p class="measure"><strong>Then we train toward it.</strong></p>
-        <div class="ramp">
-          <div><span class="t">A couple of weeks</span><p>We're starting to feel better.</p></div>
-          <div><span class="t">Two months</span><p>We're a lot better than we were.</p></div>
-          <div><span class="t">Several months</span><p>We can be a completely different person.</p></div>
-        </div>
-        <div class="actions"><a class="btn primary" href="#work">Start here</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band surface">
+  <section class="band">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">In training</p>
@@ -554,7 +545,69 @@ footer.site a { color: var(--muted); }
     </div>
   </section>
 
-  <section class="band surface moment">
+  <section class="band surface">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Coaching</p>
+        <h2>In person in Boulder County. Online wherever you train.</h2>
+      </div>
+      <div class="shelf">
+        <a href="#work/start"><p class="eyebrow">In person · Boulder County</p><h3>Concierge coaching</h3><p class="muted">Sessions with me, and every workout in between mapped out for you. Prime session times run on a waiting list.</p><span class="go">Join the waiting list →</span></a>
+        <a href="#work"><p class="eyebrow">Online</p><h3>Your training, written every week</h3><p class="muted">The same method, built around your time, your access and your preferences. We adjust it together as you adapt.</p><span class="go">Online coaching →</span></a>
+        <a href="#work"><p class="eyebrow">The Lab</p><h3>VO2 and metabolic testing</h3><p class="muted">I prepare you for the test, run it, and turn the results into your training zones.</p><span class="go">Testing →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack-lg">
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">Day one, and after</p>
+        <h2>What happens when we start?</h2>
+      </div>
+      <ol class="starts">
+        <li><h3>We talk.</h3><p class="muted">Your injury history. How you feel, physically and about life in general. Your sleep. How you eat. What you want, and what gets in the way.</p></li>
+        <li><h3>We train.</h3><p class="muted">The first session is a workout that is also an assessment. I modify movements on the spot, according to what I see.</p></li>
+        <li><h3>I build your plan.</h3><p class="muted">Completely unique to you. Strength and aerobic work, around the time you have and what you can realistically commit to.</p></li>
+        <li><h3>We adapt as you adapt.</h3><p class="muted">As your capability grows, the work changes with it. Recovery is built in, because that is where fitness shows up.</p></li>
+      </ol>
+      <p class="pull measure">Across more than twenty years and hundreds of clients, I can count fewer than 10 injuries caused by training.</p>
+      <div class="actions"><a class="btn primary" href="#work/start">Start a conversation</a><a class="btn ghost" href="#process">Read the whole process</a></div>
+    </div>
+  </section>
+
+  <section class="band moment">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Whatever your age. Wherever you are.</p>
+        <h2>Set it down.</h2>
+        <p class="lead">What you fear. What you think you can or can't do. Who you've been told you are.</p>
+      </div>
+      <div class="stack-lg">
+        <p class="measure">The past matters only insofar as it informs where we begin. It tells us where you're starting. It doesn't tell us who you are.</p>
+        <p class="lead">The only thing that matters is now, and what's next.</p>
+        <p class="measure">This is the story of your life, and it's being written right now. You're the author. You can edit it. You can develop the main character. You can cut the old stories that aren't serving the plot.</p>
+        <p class="measure"><strong>So let's start with who you could become.</strong> How do you want to feel? How do you want your body to look, feel and move? What do you want your life to look like a year from now? Let your imagination run. That picture is what pulls you forward.</p>
+        <p class="measure"><strong>Then we train toward it.</strong></p>
+        <div class="actions"><a class="btn primary" href="#work/start">Start here</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap split">
+      <h2>Training is the process of health.</h2>
+      <div class="stack">
+        <p class="lead">There is nothing on offer that transforms us more than training. No single commitment, no lifestyle, changes us more for the better, psychologically and physically.</p>
+        <p>That assumes we're sleeping, and our basic needs are met. I stand behind it.</p>
+        <p>We have largely eliminated the necessity for physical exertion without eliminating our biological dependence on it.</p>
+        <p>Training is not “working out.” It is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness, which are among the strongest predictors of health and longevity.</p>
+        <div class="actions"><a class="btn ghost" href="#doctrine">Read the doctrine</a><a class="btn ghost" href="#evidence">See the evidence</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band moment">
     <div class="wrap split">
       <div class="stack">
         <p class="eyebrow">The story</p>
@@ -567,87 +620,36 @@ footer.site a { color: var(--muted); }
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap stack-lg">
-      <div class="record">
-        <div><span class="num">20+</span><span class="what">years as a strength and conditioning coach</span></div>
-        <div><span class="num">5×</span><span class="what">Ironman World Championship qualifier, Kona</span></div>
-        <div><span class="num">9:16</span><span class="what">fastest Ironman, Ironman Texas</span></div>
-        <div><span class="num" style="font-size:clamp(1.3rem,2.6vw,1.9rem)">CSCS · PES · CES</span><span class="what">certifications</span></div>
-      </div>
-      <p class="lead measure">Professional and college athletes. People in their late 80s living with dementia. Cancer patients. People who have lost hundreds of pounds. The same principles, applied across the whole range of the human condition.</p>
-    </div>
-  </section>
-
   <section class="band surface">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">The doctrine</p>
-        <h2>What we believe about training</h2>
-      </div>
-      <div class="principles">
-        <article><h3>Training is a way of being</h3><p class="muted">Not a program we finish. A practice built into the fabric of daily life.</p></article>
-        <article><h3>Reclaim, then develop</h3><p class="muted">Gain access to as much of our physical capability as possible, at every age.</p></article>
-        <article><h3>As much aerobic fitness as life allows</h3><p class="muted">Combined training, weighted toward the aerobic side by time. Strength is never optional.</p></article>
-        <article><h3>Meet people where they are</h3><p class="muted">Locate each person accurately. Progress at the pace of their slowest tissues.</p></article>
-        <article><h3>Periodized, with rest built in</h3><p class="muted">Fitness shows up during recovery, not during the work itself.</p></article>
-        <article><h3>Body and mind are one system</h3><p class="muted">As capability grows, so do confidence, resilience and our sense of what is possible.</p></article>
-      </div>
-      <div class="actions" style="margin-top:1.75rem"><a class="btn ghost" href="#doctrine">Read the doctrine</a></div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">The Library</p>
+    <div class="wrap stack-lg">
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">Library &amp; writing</p>
         <h2>From the cell to the whole human being.</h2>
-        <p class="muted measure">The book, the modules and the exercise library. Everything we teach about how training transforms us, with the evidence behind every claim.</p>
+        <p class="muted measure">How training transforms us, with the evidence behind every claim. One new idea a week.</p>
       </div>
       <div class="shelf">
-        <a href="#library"><p class="eyebrow">The book</p><h3>Exercise as Medicine</h3><p class="muted">Fourteen chapters built on one image: the fit cell and the sedentary cell, side by side.</p><span class="go">See the chapters →</span></a>
-        <a href="#meet-people-where-they-are"><p class="eyebrow">Module · The Niemeyer Method</p><h3>Meet people where they are</h3><p class="muted">Locating the person, progressing the load, and periodizing for a lifetime of training.</p><span class="go">Read →</span></a>
-        <a href="#exercises"><p class="eyebrow">Exercise library</p><h3>Every movement on a ladder</h3><p class="muted">From the first rung anyone can stand on, to the top. Being filmed now.</p><span class="go">Browse →</span></a>
+        <a href="#never-easy-never-hard"><p class="eyebrow">Latest</p><h3>Never truly easy. Never truly hard.</h3><p class="muted">Most of us train in the middle. It feels productive. It keeps us stuck.</p><span class="go">Read →</span></a>
+        <a href="#meet-people-where-they-are"><p class="eyebrow">The Niemeyer Method</p><h3>Meet people where they are</h3><p class="muted">Locating the person, progressing the load, and periodizing for a lifetime of training.</p><span class="go">Read →</span></a>
+        <a href="#library"><p class="eyebrow">The book</p><h3>Exercise as Medicine</h3><p class="muted">Built on one image: the fit cell and the sedentary cell, side by side.</p><span class="go">See the chapters →</span></a>
       </div>
-    </div>
-  </section>
-
-  <section class="band surface">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Writing</p>
-        <h2>One idea a week.</h2>
-        <p class="muted measure">A principle from the doctrine, the science behind it, and what it looks like in practice. Every piece lives here first. The weekly email brings it to you.</p>
-      </div>
-      <div class="stack">
-        <a class="latest" href="#never-easy-never-hard">
-          <span class="eyebrow">Latest</span>
-          <h3>Never truly easy. Never truly hard.</h3>
-          <span class="muted">Most of us train in the middle. It feels productive. It keeps us stuck.</span>
-          <span class="go">Read →</span>
-        </a>
         <form class="subscribe" action="https://app.kit.com/forms/10271778/subscriptions" method="POST" novalidate><p class="sr" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <p class="sub-title">The weekly email</p>
           <div class="sub-row"><label class="sr" for="sub-home">Email address</label><input id="sub-home" name="email_address" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn primary" type="submit">Subscribe</button></div>
           <p class="form-status" aria-live="polite"></p>
         </form>
-      </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Ways in</p>
-        <h2>Work with Shane</h2>
+  <section class="band moment">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Start here</p>
+        <h2>Tell me where you are.</h2>
       </div>
-      <div class="ways">
-        <a href="#work"><h3>Coaching</h3><p class="muted">Concierge coaching in person, and programming mapped out online.</p><span class="go">Coaching →</span></a>
-        <a href="#work"><h3>The Lab</h3><p class="muted">VO2 and resting metabolic rate testing, prepared for and interpreted.</p><span class="go">Testing →</span></a>
-        <a href="#work"><h3>Retreats</h3><p class="muted">Co-led with Dr. Jill Carnahan. Spring 2027.</p><span class="go">Retreats →</span></a>
-        <a href="#work"><h3>Speaking</h3><p class="muted">How far a human being can come, and what it takes.</p><span class="go">Speaking →</span></a>
+      <div class="stack">
+        <p class="lead">A few lines are enough. We'll start from there.</p>
+        <div class="actions"><a class="btn primary" href="#work/start">Start a conversation</a><a class="btn ghost" href="#providers">For healthcare providers</a></div>
       </div>
-      <div class="actions" style="margin-top:1.75rem"><a class="btn ghost" href="#providers">For healthcare providers</a></div>
     </div>
   </section>
 
@@ -856,41 +858,44 @@ footer.site a { color: var(--muted); }
 <!-- ================= WORK ================= -->
 <div class="view" data-view="work" hidden>
   <section class="page-head"><div class="wrap">
-    <p class="eyebrow">Work with Shane</p>
+    <p class="eyebrow">Coaching &amp; testing · Boulder County, Colorado</p>
     <h1>You can feel and function much, much better.</h1>
-    <p class="lead measure">What you can achieve depends on where you start and what you aspire to. I work mostly with clients in their 50s through their 80s, and with athletes of every age.</p>
+    <p class="lead measure">What you can achieve depends on where you start and what you aspire to. I coach in person in Boulder County, and online. My clients range from their 40s through their 80s, along with athletes of every age.</p>
+    <div class="actions"><a class="btn primary" href="#work" data-jump="start">Start a conversation</a></div>
   </div></section>
 
   <section class="band"><div class="wrap offers">
-    <article class="offer">
-      <p class="eyebrow">Coaching</p>
+    <article class="offer lead-offer">
+      <p class="eyebrow">In person · Boulder County</p>
       <h2>Concierge coaching</h2>
       <p>In person, with programming mapped out for your training on your own. Built around your time, your access and your preferences, and progressed for life.</p>
+      <ul><li>Sessions in person, with me</li><li>Every workout in between, written for you</li><li>Strength and aerobic training, with recovery weeks built in</li><li>I work alongside your physician when you need it</li></ul>
+      <p>Prime session times run on a waiting list.</p>
+      <div class="actions"><a class="btn primary" href="#work" data-jump="start" data-interest="In-person coaching (waiting list)">Join the waiting list</a></div>
+    </article>
+    <article class="offer">
+      <p class="eyebrow">Online</p>
+      <h2>Online coaching</h2>
+      <p>The same method, wherever you train. I write your training every week, and we adjust it together as you adapt.</p>
+      <ul><li>Your workouts laid out in TrainingPeaks</li><li>Built around the time and equipment you have</li><li>Your feedback shapes the next week</li></ul>
+      <div class="actions"><a class="btn ghost" href="#work" data-jump="start" data-interest="Online coaching">Ask about online coaching</a></div>
     </article>
     <article class="offer">
       <p class="eyebrow">The Lab</p>
       <h2>Metabolic testing</h2>
       <p>VO2 and resting metabolic rate testing on a metabolic cart, with a full read of your substrate utilization: how your body uses fat and carbohydrate as intensity climbs.</p>
       <ul><li>Prepared for the test before you take it</li><li>Results turned into training zones</li><li>Re-tested as you progress</li></ul>
-    </article>
-    <article class="offer">
-      <p class="eyebrow">Retreats</p>
-      <h2>With Dr. Jill Carnahan</h2>
-      <p>Co-led with functional medicine physician Dr. Jill Carnahan. Metabolic testing, training and education, contemplative practice and nervous system regulation.</p>
-      <p class="cite-line"><span class="tag draft">Spring 2027 · dates TBA</span></p>
-    </article>
-    <article class="offer">
-      <p class="eyebrow">Speaking</p>
-      <h2>How far a human being can come</h2>
-      <p>Talks on transformation, training as medicine, and training for life after 40. For organizations, recovery communities, healthcare and athletes.</p>
+      <div class="actions"><a class="btn ghost" href="#work" data-jump="start" data-interest="Metabolic testing">Ask about testing</a></div>
     </article>
   </div></section>
 
-  <section class="band surface"><div class="wrap split">
+  <section class="band surface"><div class="wrap split" id="start">
     <div class="stack">
       <p class="eyebrow">Start here</p>
       <h2>Tell me where you are.</h2>
-      <p class="muted measure">A few lines is enough. We'll start from there.</p>
+      <p class="measure">A few lines are enough. We'll start from there.</p>
+      <h3 style="margin-top:1rem">How the waiting list works</h3>
+      <p class="muted measure">Tell me when you can train and what you want to be capable of. When a session time opens, I go to the list first and look for the right fit. If you don't want to wait, we can start with online coaching.</p>
     </div>
     <form class="contact" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="contact">
@@ -899,16 +904,45 @@ footer.site a { color: var(--muted); }
         <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
       </div>
-      <div class="field">
-        <label for="c-interest">I'm interested in</label>
-        <select id="c-interest" name="interest">
-          <option>Coaching</option><option>Metabolic testing</option><option>Retreats</option><option>Speaking</option><option>Referring a patient</option>
-        </select>
+      <div class="two">
+        <div class="field"><label for="c-phone">Phone (optional)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="c-town">Town (optional)</label><input id="c-town" name="town" autocomplete="address-level2"></div>
       </div>
-      <div class="field"><label for="c-msg">Where are you now, and where do you want to be?</label><textarea id="c-msg" name="message"></textarea></div>
+      <div class="two">
+        <div class="field">
+          <label for="c-interest">I'm interested in</label>
+          <select id="c-interest" name="interest">
+            <option>In-person coaching (waiting list)</option><option>Online coaching</option><option>Metabolic testing</option><option>Retreats</option><option>Speaking</option><option>Referring a patient</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-times">When you can train</label>
+          <select id="c-times" name="training-times">
+            <option>Flexible</option><option>Early morning</option><option>Mid-morning</option><option>Midday</option><option>Afternoon</option><option>Evening</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="c-msg">Where are you now, and what do you want to be capable of?</label><textarea id="c-msg" name="message" aria-describedby="c-note"></textarea></div>
+      <p class="muted" id="c-note">Please don't send medical records or test results here. We'll go over those together.</p>
       <div class="actions"><button class="btn primary" type="submit">Send</button></div>
       <p class="form-status" id="c-status" aria-live="polite"></p>
     </form>
+  </div></section>
+
+  <section class="band"><div class="wrap offers two-up">
+    <article class="offer">
+      <p class="eyebrow">Speaking</p>
+      <h2>How far a human being can come</h2>
+      <p>Talks on transformation, training as medicine, and training for life after 40. For organizations, recovery communities, healthcare and athletes.</p>
+      <div class="actions"><a class="btn ghost" href="#work" data-jump="start" data-interest="Speaking">Ask about speaking</a></div>
+    </article>
+    <article class="offer">
+      <p class="eyebrow">Retreats</p>
+      <h2>With Dr. Jill Carnahan</h2>
+      <p>Co-led with functional medicine physician Dr. Jill Carnahan. Metabolic testing, training and education, contemplative practice and nervous system regulation.</p>
+      <p class="cite-line"><span class="tag draft">Spring 2027 · dates TBA</span></p>
+      <div class="actions"><a class="btn ghost" href="#work" data-jump="start" data-interest="Retreats">Ask about retreats</a></div>
+    </article>
   </div></section>
 </div>
 
@@ -924,7 +958,7 @@ footer.site a { color: var(--muted); }
     <div class="stack"><p class="eyebrow">What a referral gets</p><h2>Evidence, safety and communication</h2></div>
     <ul class="checklist">
       <li><strong>Screening before the first session</strong><span class="muted">Injury history, how the patient feels physically and about life, sleep, nutrition, goals and obstacles.</span></li>
-      <li><strong>Progression by the slowest-adapting tissue</strong><span class="muted">Training errors are the leading cause of overuse injury. We design them out.</span></li>
+      <li><strong>Progression by the slowest-adapting tissue</strong><span class="muted">We move at the pace of the slowest tissue. Across more than twenty years and hundreds of clients, I can count fewer than 10 injuries caused by training.</span></li>
       <li><strong>Objective measures</strong><span class="muted">VO2 and resting metabolic rate testing with substrate utilization, after the patient is prepared for it.</span></li>
       <li><strong>Outcome reporting to the referring provider</strong><span class="muted">We agree on the measures and the reporting schedule with you.</span></li>
       <li><strong>Experience across the range</strong><span class="muted">Cancer patients, older adults living with dementia, major weight loss, and professional athletes.</span></li>
@@ -935,7 +969,7 @@ footer.site a { color: var(--muted); }
     <div class="stack"><p class="eyebrow">Credentials</p><h2>20+ years in strength and conditioning</h2></div>
     <div class="stack">
       <p class="measure">Certified Strength and Conditioning Specialist (CSCS, NSCA). Performance Enhancement Specialist (PES) and Corrective Exercise Specialist (CES), NASM.</p>
-      <div class="actions"><a class="btn ghost" href="#evidence">See the evidence</a><a class="btn ghost" href="#work">Refer a patient</a></div>
+      <div class="actions"><a class="btn ghost" href="#evidence">See the evidence</a><a class="btn ghost" href="#work/start">Refer a patient</a></div>
       <p class="cite-line"><span class="tag draft">One-page referral sheet coming</span></p>
     </div>
   </div></section>
@@ -1782,17 +1816,17 @@ footer.site a { color: var(--muted); }
   <section class="page-head"><div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h1>What this site collects, and why.</h1>
-    <p class="lead measure">Plain language, no fine print. Last updated November 30, 2026.</p>
+    <p class="lead measure">Plain language, no fine print. Last updated December 26, 2026.</p>
   </div></section>
 
   <section class="band"><div class="wrap">
     <ul class="checklist measure">
-      <li><strong>What I collect</strong><span class="muted">If you send a message through the contact form: your name, your email and what you write. If you sign up for the weekly email: your email address. That's all. There are no accounts, no payments, no tracking cookies and no analytics on this site.</span></li>
+      <li><strong>What I collect</strong><span class="muted">If you send a message through the contact form: your name, your email, what you write, and your phone number, town and training times if you give them. If you sign up for the weekly email: your email address. That's all. There are no accounts, no payments, no tracking cookies and no analytics on this site.</span></li>
       <li><strong>Why</strong><span class="muted">To answer you, and to send the weekly email you asked for. Nothing else.</span></li>
       <li><strong>Who handles it</strong><span class="muted">The site is hosted by Netlify, which receives form messages and passes them to me. The weekly email is sent through Kit, which keeps the subscriber list. The site's fonts load from Google Fonts.</span></li>
       <li><strong>What I never do</strong><span class="muted">Sell, rent or trade your information. Ever.</span></li>
       <li><strong>Leaving the list</strong><span class="muted">Every email has a one-click unsubscribe link at the bottom.</span></li>
-      <li><strong>Your information, your call</strong><span class="muted">To see, correct or delete anything I have about you, send a note through the <a href="#work">contact form</a>.</span></li>
+      <li><strong>Your information, your call</strong><span class="muted">To see, correct or delete anything I have about you, send a note through the <a href="#work/start">contact form</a>.</span></li>
       <li><strong>Health details</strong><span class="muted">Please don't send medical records or test results through the contact form. We'll go over that together, in person.</span></li>
     </ul>
   </div></section>
@@ -1820,7 +1854,7 @@ footer.site a { color: var(--muted); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Shane Niemeyer · Boulder County, Colorado</span>
-    <span><a href="#doctrine">Doctrine</a> · <a href="#process">Process</a> · <a href="#library">Library</a> · <a href="#writing">Writing</a> · <a href="#providers">For Providers</a> · <a href="#privacy">Privacy</a></span>
+    <span><a href="#work">Coaching</a> · <a href="#doctrine">Doctrine</a> · <a href="#process">Process</a> · <a href="#library">Library</a> · <a href="#writing">Writing</a> · <a href="#providers">For Providers</a> · <a href="#privacy">Privacy</a></span>
   </div>
 </footer>
 
@@ -1885,6 +1919,8 @@ footer.site a { color: var(--muted); }
       var t = document.getElementById(a.getAttribute('data-jump'));
       if (!t) return;
       e.preventDefault();
+      var want = a.getAttribute('data-interest'), sel = document.getElementById('c-interest');
+      if (want && sel) sel.value = want;
       t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
