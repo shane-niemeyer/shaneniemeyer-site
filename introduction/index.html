@@ -282,6 +282,15 @@ form.contact { display: grid; gap: 14px; background: var(--surface); border: 1px
 .checklist li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .checklist li strong { font-family: var(--display); font-weight: 700; }
 
+/* how we start: four steps in order */
+.starts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: st; }
+.starts li { counter-increment: st; border-top: 3px solid var(--accent); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.starts li::before { content: counter(st); font-family: var(--display); font-stretch: 120%; font-weight: 850; font-size: 1.7rem; line-height: 1; color: var(--accent); }
+@media (max-width: 920px) { .starts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .starts { grid-template-columns: 1fr; } }
+.lead-offer { grid-column: 1 / -1; border-top: 3px solid var(--accent); }
+#start { scroll-margin-top: 96px; }
+
 /* start-here ramp */
 .ramp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ramp div { border-top: 3px solid var(--accent); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
@@ -530,12 +539,12 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="../work/" data-nav="work">Coaching</a></li>
         <li><a href="../story/" data-nav="story">Story</a></li>
         <li><a href="../doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="../process/" data-nav="process">Process</a></li>
         <li><a href="../library/" data-nav="library" aria-current="page">Library</a></li>
         <li><a href="../writing/" data-nav="writing">Writing</a></li>
-        <li><a href="../work/" data-nav="work">Work with Shane</a></li>
         <li><a href="../providers/" data-nav="providers">For Providers</a></li>
       </ul>
     </nav>
@@ -671,7 +680,7 @@ header.site { background: var(--surface); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Shane Niemeyer · Boulder County, Colorado</span>
-    <span><a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../weekly/">Weekly Email</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
+    <span><a href="../work/">Coaching</a> · <a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../weekly/">Weekly Email</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
   </div>
 </footer>
 
@@ -719,6 +728,8 @@ header.site { background: var(--surface); }
       var t = document.getElementById(a.getAttribute('data-jump'));
       if (!t) return;
       e.preventDefault();
+      var want = a.getAttribute('data-interest'), sel = document.getElementById('c-interest');
+      if (want && sel) sel.value = want;
       t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });

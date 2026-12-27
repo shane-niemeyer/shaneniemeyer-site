@@ -282,6 +282,15 @@ form.contact { display: grid; gap: 14px; background: var(--surface); border: 1px
 .checklist li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .checklist li strong { font-family: var(--display); font-weight: 700; }
 
+/* how we start: four steps in order */
+.starts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: st; }
+.starts li { counter-increment: st; border-top: 3px solid var(--accent); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.starts li::before { content: counter(st); font-family: var(--display); font-stretch: 120%; font-weight: 850; font-size: 1.7rem; line-height: 1; color: var(--accent); }
+@media (max-width: 920px) { .starts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .starts { grid-template-columns: 1fr; } }
+.lead-offer { grid-column: 1 / -1; border-top: 3px solid var(--accent); }
+#start { scroll-margin-top: 96px; }
+
 /* start-here ramp */
 .ramp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ramp div { border-top: 3px solid var(--accent); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
@@ -530,12 +539,12 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="../work/" data-nav="work">Coaching</a></li>
         <li><a href="../story/" data-nav="story">Story</a></li>
         <li><a href="../doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="../process/" data-nav="process">Process</a></li>
         <li><a href="../library/" data-nav="library">Library</a></li>
         <li><a href="../writing/" data-nav="writing" aria-current="page">Writing</a></li>
-        <li><a href="../work/" data-nav="work">Work with Shane</a></li>
         <li><a href="../providers/" data-nav="providers">For Providers</a></li>
       </ul>
     </nav>
@@ -551,71 +560,54 @@ header.site { background: var(--surface); }
     <p class="eyebrow">Doctrine · In practice</p>
     <h1>Capable</h1>
     <p class="lead">What do we want to be capable of?</p>
-    <p class="cite-line">Shane Niemeyer · 7 min read</p>
+    <p class="cite-line">Shane Niemeyer · 6 min read</p>
   </div></section>
 
   <section class="band"><div class="wrap narrow post-body">
-    <p>Happy New Year. Before the noise around resolutions starts, and long before it evaporates, I want you to give this some thought. What do we want to be capable of?</p>
-    <p>The questions matter more than the answers. Questions establish our direction.</p>
-    <p>A woman in her 80s came to me prone to falls, with very poor balance, afraid of the physical world. After a year she was almost unrecognizable: roughly five to six times stronger, with far more aerobic capacity, able to get down to the ground and back up. There's a light on in her eyes now.</p>
-    <p>I continue to be astounded by the adaptive and transformative nature of our systems. My own life stands as the first example. I was so far gone, and training made me a different person. I have witnessed hundreds of similar transformations since, just differing in degree.</p>
+    <p>I couldn't walk up a flight of stairs.</p>
+    <p>It's been a long time since I've thought about it. The facility I was in prohibited me from having a top bunk because it was a health risk. My lungs were so destroyed from the substances I exposed them to, and the frequency with which I did it. The truth is, I really didn't have any physical capability at all. I was 50 or 60 pounds overweight. And completely destroyed. In every way. I couldn't read or remember a sentence, let alone construct one. I certainly couldn't do three push-ups, or any kind of squatting.</p>
+    <p>Thinking back on it, it was pretty horrific, to feel that bad. I was coming off substances, which is an excruciating experience that almost defies description. I was in the fires of my own hell. Really. And when the worst of the detox had passed, I still had very little capability.</p>
+    <p>But I just began.</p>
+    <p>I think the first time that I did anything, it was something like a couple of push-ups on my knees, a few sit-ups, and something that looked like some squats. I had time. I didn't have interference from any outside noise. And I was in a controlled environment with little to do. In many ways, jail, and what would eventually become a prison sentence, was a gift. It wasn't what I wanted, but it sure as hell was what I needed.</p>
+    <p>As the fog began to dissipate, my energy slowly returned. And I continued in a slow and progressive way, such that within two months I was feeling completely different. And within five or six months, I was a fundamentally different person.</p>
+    <p>While I was awaiting sentencing, I had access to a flight of stairs. I would run up and down those stairs for 45 or 60 minutes at a time, between two different strength sessions.</p>
+    <p>I had access to an exercise yard that was more like a human kennel. If I remember right, it was something like 30 or 35 laps to run a mile. Later I would lose access to all of that, and be confined to a cell for long periods of time. But I did what I could, in place, all calisthenics. Every now and then I would have a cellmate, and we would do sheet-assisted and body-weight-assisted exercises. I just chipped away. This is how it began.</p>
+    <p>It's hard to imagine, looking back, that within about five years of getting out, I qualified for my pro card at Wildflower Triathlon. What I was able to do, given where I started, is still astonishing to me. I'm not a talented athlete. My physiology had been completely abused and neglected. It's simply a demonstration that consistency across long periods of time can produce tremendous outcomes.</p>
+    <p>It's been many years since those days, but I don't have to move far to touch those memories. And I'm reluctant to talk about my own experience, because it's not about me. It's not about me at all. I probably possess less potential than most. I just did a lot of work across a long period of time, and kept asking the questions, and examining the contents of my mind, in an attempt to transform my life.</p>
+    <p>That's the point of this, not all of the things that I achieved. We can, almost without exception, work towards developing more of our human potential.</p>
+
+    <h2>We become more</h2>
     <p>There is something I say to my older clients a lot of the time. In the beginning, it's about reclaiming lost capability. Then it becomes about developing and extending our capability into new spaces.</p>
-    <p>And then there's the realization. When we reclaim what's been lost, or develop new capability, it fundamentally changes who we are. It makes us less fearful. It increases our sense of worth and self-efficacy in a very real and tangible way.</p>
-    <p>I think we take this for granted. In some ways, it seems so simple. But really sit with it and contemplate it. I am going to stand behind this claim: there is nothing on offer that transforms us more than training. No single commitment, no lifestyle change, psychologically or physically. Of course, this assumes that sleep is adequate and our basic needs are met. But as far as I can tell, nothing else stands on equal footing. Can you think of anything?</p>
-
-    <h2>Able and capable</h2>
-    <p>We use these two words as if they mean the same thing. I don't think they do.</p>
-    <p>Able means enough. I can get up the stairs. I can get up off the ground. I can do it today, if today is a good day.</p>
-    <p>Capable means there's room. I can do it tired, in the wind, on a bad day, and still have something left for someone else.</p>
-
-    <h2>The field</h2>
-    <p>Sometimes I like to think about it as a field. Everything exists out there in the field of possibility, of what's available to us as human beings. And yes, what's available to each one of us looks different. But no one I've met, at least not many, is operating anywhere near their potential as a human being. Very, very few of us are living up to it in any domain. Certainly not in the physical domain.</p>
-    <p>And I count myself in that. I'm not looking down on anyone. I'm just making an observation about what I see in the world, and I think it resonates in most of us because we know it's true.</p>
-    <p>It's a beautiful field, and much of it exists beyond the fence line that hems us in. That fence line represents what's available to us right now. But we can push that fence back. We can collect more of that field, walk around in it, and explore it. And the way that we do that is by challenging ourselves, by not becoming complacent for too long.</p>
-
-    <h2>Comfort, and why we train</h2>
-    <p>We absolutely need comfort. Recovery is essential. But we also need to beware of its dark side. Too much comfort can make us physically and mentally soft. Comfort is where the system can remain exactly as it is.</p>
-    <p>This is why we train. Training is a deliberate, structured exposure to stress, designed to force a specific physiological or psychological adaptation. It's easy to fall into a place where we're just going through the motions, but that is not training. Training is going into each session with clear intention.</p>
-    <p>And we adapt. Strength, balance, explosivity, the ability to focus, the ability to be emotionally centered. You can literally insert anything in that frame. If you apply a stimulus to an organism, and that stimulus doesn't damage or destroy the organism, that organism will adapt.</p>
+    <p>A woman in her 80s came to me prone to falls, with very poor balance, afraid of the physical world. After a year she was almost unrecognizable: roughly five to six times stronger, with far more aerobic capacity, able to get down to the ground and back up. There's a light on in her eyes now.</p>
+    <p>When we develop new capability, or reclaim what's been lost, it fundamentally changes who we are. It makes us less fearful. It increases our sense of worth and self-efficacy in a very real and tangible way. We have more confidence, because we've earned it, through the struggle of developing new capabilities. It changes how we navigate the world. It changes how we interact with other people, because we're more competent.</p>
+    <p>I think we take this for granted. In some ways, it seems so simple. But really sit with it and contemplate it, this concept, or this fact, that we can do things that fundamentally change who we are. We become more through the things that we do.</p>
+    <p><strong>When we change what we are capable of, we change the world that is available to us.</strong></p>
 
     <h2>The bubble</h2>
-    <p>When I'm running, it's like I hit a bubble where I don't want to go anymore. Forty-five minutes or 60 minutes is enough. It's long enough. It's hard enough. It's the space where I would normally call it good.</p>
-    <p>So often I find myself, and I certainly observe my clients, going up against the wall but not pushing through it. When things become too hard, we stop. And often we need to.</p>
-    <p>But sometimes I want to push through. My head goes through that bubble, then my chest, and eventually my body, and I'm walking around beyond the boundary.</p>
-    <p>Usually it's a planned event, something I'm more psychologically prepared for. It's always calculated, never in a way that will hurt me. But several times a year, I need to do something that stretches me, something longer or harder than what I've been doing. In that stretch, in that confrontation with discomfort, that's where growth is going to occur.</p>
-    <p>When we reach, we extend the boundaries of our fitness and our physical capabilities. It transforms who we are, both psychologically and physically.</p>
+    <p>Sometimes we do need to just check the box. Maintenance is good. Rest is good. But there's a difference between maintaining what we have and becoming complacent about it. I don't have anyone who cannot grow, or reach for more, in some way.</p>
+    <p>So often I find myself, and I certainly observe my clients, going up against the wall but not pushing through it. When things become too hard, we stop. Most often, stopping is the right thing. But at planned intervals, we need to continue, just beyond that boundary.</p>
+    <p>When I'm running or swimming, it's as if I hit a bubble where I don't want to go anymore, and 45 minutes or 60 minutes is enough. It's long enough. It's hard enough. It's the space where I would normally call it good. But sometimes I want to push myself through that bubble and move beyond it. Not in a way that will hurt me. It's always calculated. But every six weeks or so, I need to do something that stretches me, something longer or harder than what I've been doing.</p>
+    <p>And in that stretch, in that voluntary confrontation with discomfort, that's where growth happens. That's where we transform.</p>
+    <p>Pull the lens back, and look at the way our workouts string themselves together to manifest a totally different reality and self.</p>
 
-    <h2>When we stop</h2>
-    <p>There's a paradox in everything. This is all about balance. Sometimes we do need to just check the box. That's maintaining, and maintenance is good. Rest is good. And we don't want to reach for too long, because that will very reliably produce a state of overtraining or injury.</p>
-    <p>What I'm talking about is long periods of time where the training is the same and adaptation stops. The point at which I stop stretching is the point at which I start to collapse in on myself, no matter how slowly. My capabilities begin to shrink or stagnate.</p>
-    <p>Think of a river that's moving with clear water. Then a pool of stale water. And eventually that pool becomes stagnant and muddy and overgrown.</p>
-    <p>In 1966, researchers in Dallas put five healthy 20-year-old men to bed for three weeks. Those three weeks took more of their aerobic capacity than the next 30 years of living did. Then, at 50, the same five men trained for six months, and they got it back to about where it had been at 20 (<a class="c" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6814251/" target="_blank" rel="noopener">Mitchell et al., 2019</a>).</p>
-    <p>That's how fast we can lose it. And that's how much we can reclaim.</p>
+    <h2>Stagnation</h2>
+    <p>And the point at which we stop doing that is the point at which we start to collapse in on ourselves, no matter how slowly. We begin to shrink.</p>
+    <p>We're either growing or we're static. And if we're static too long, we become stagnant. Think of a river that's moving, with clear water. Then a pool of stale water. And eventually that pool becomes muddy and overgrown, a place hostile to the growth of the things that live within it.</p>
 
-    <h2>Who we become</h2>
-    <p>Often we need to pull the lens back and look at the way those workouts string themselves together to manifest a totally different person.</p>
-    <p>We become more through the things that we do. It changes how we navigate the world. It changes how we interact with each other, because we're more competent. We have confidence that's been earned. We have less fear. Our physical capabilities shape our experience of the world, and our experience of the world shapes who we become.</p>
-    <p>I cannot think of something more worthy of devoting our life to: realizing all of the undeveloped potential we have, and bringing it forth into the world.</p>
-    <p>Even though I don't express it overtly with my sons, I'm thinking about it all the time.</p>
+    <h2>What I want for my boys</h2>
+    <p>I want my boys to realize as much of their human potential as possible. To think freely, to remember, to have emotional depth, space, and clarity. To be able to recognize their emotions and thoughts without becoming enmeshed with them, or victimized by them.</p>
+    <p>In the physical domain, I want them to be able to run, climb, jump, crawl. To be able to scramble up a mountain, to ford or swim a river, to swim across a lake, to protect themselves as well as those who are not capable of defending themselves.</p>
+    <p>I believe, in fact, I know this to be the clearest and most direct path to well-being. A deep, felt sense of competence, self-efficacy and agency, born of experience.</p>
+    <p>It's earned.</p>
+    <p>I want as much of the world to be available to them as possible.</p>
 
-    <h2>A standard for the new year</h2>
-    <p>Obviously, we are all chasing longevity. Unfortunately, we still die. It just looks further out, and better off, when we are fit. When I say longevity, I mean how long we stay capable.</p>
-    <p>None of us can know how many laps around the sun we have left.</p>
-    <p>Some of us have grandchildren to keep up with. Some of us are going to do endurance events, or jiu-jitsu tournaments. And some of us are just trying to get off the couch. But all of this is happening against the backdrop of life, in a physical world. Sometimes I feel we lose sight of the fact that all of this can go away. What will persist is the real world, the elements, the things that shaped us. The more capability we have, the deeper and richer and more robust our experience of that world becomes.</p>
-    <p>So in the beginning of this new year, I want to set a standard that we revisit.</p>
+    <h2>The new year</h2>
+    <p>There was a time when I couldn't walk up a flight of stairs. I had absolutely no idea what I was capable of.</p>
+    <p>I still don't.</p>
+    <p>Some of us have grandchildren to keep up with. Some of us are going to do endurance events, or jiu-jitsu tournaments. And some of us are just trying to get off the couch. So in the beginning of this new year, I want to set a standard that we revisit.</p>
     <p><strong>Once every six weeks, do something that stretches you.</strong> Something longer or harder than what you've been doing. Plan it. Prepare for it. Make it calculated, so it stretches you and doesn't hurt you. If you're managing an illness or an injury, plan it with your doctor or your coach.</p>
-    <p>Maybe that's a longer run than you've ever done. Maybe it's getting down on the ground and back up again. The fence line is in a different place for each of us. Push yours back.</p>
-
-    <h2>Where you start</h2>
-    <p>Aiming higher requires a plan. Without one, we get pushed in whatever direction the wind happens to be blowing that day. So before the year gets moving, sit down with these. Put some real thought into them, and write the answers down.</p>
-    <ul>
-      <li>What do I want to be capable of by the end of this year?</li>
-      <li>Who am I becoming?</li>
-      <li>What are one to three things that would force me to reach farther, or even scare me a little bit?</li>
-      <li>What is the first one, and what day is it?</li>
-    </ul>
-    <p>If you train with me, bring your answers to our first session of the year. We'll build the plan from there.</p>
-    <p>There are no shortcuts. We must do the work consistently. So let's lay the stones, one at a time, with intention. Then, six weeks later, ask the question again.</p>
+    <p>Maybe that's a longer run than you've ever done. Maybe it's getting down on the ground and back up again.</p>
+    <p>Then, six weeks later, ask the question again.</p>
     <p class="pull">What do I want to be capable of?</p>
 
     <form class="subscribe" action="https://app.kit.com/forms/10271778/subscriptions" method="POST" novalidate><p class="sr" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -625,10 +617,6 @@ header.site { background: var(--surface); }
       <p class="form-status" aria-live="polite"></p>
     </form>
 
-    <div class="sources">
-      <p class="eyebrow">Sources</p>
-      <p>Mitchell JH, Levine BD, McGuire DK. The Dallas Bed Rest and Training Study: revisited after 50 years. Circulation, 2019.</p>
-    </div>
   </div></section>
 </div>
 
@@ -637,7 +625,7 @@ header.site { background: var(--surface); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Shane Niemeyer · Boulder County, Colorado</span>
-    <span><a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../weekly/">Weekly Email</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
+    <span><a href="../work/">Coaching</a> · <a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../weekly/">Weekly Email</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
   </div>
 </footer>
 
@@ -685,6 +673,8 @@ header.site { background: var(--surface); }
       var t = document.getElementById(a.getAttribute('data-jump'));
       if (!t) return;
       e.preventDefault();
+      var want = a.getAttribute('data-interest'), sel = document.getElementById('c-interest');
+      if (want && sel) sel.value = want;
       t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shane Niemeyer · Training is the process of health</title>
-<meta name="description" content="Strength and conditioning coach in Boulder County, Colorado. Training is not working out: it is structured, progressive and directed toward outcomes, and it changes who we are.">
+<title>Personal Training &amp; Strength Coaching in Boulder, CO | Shane Niemeyer</title>
+<meta name="description" content="Personal training, strength and conditioning, and VO2 testing in Boulder County, Colorado. When we change what we are capable of, we change the world that is available to us.">
 <link rel="canonical" href="https://shaneniemeyer.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shane Niemeyer">
-<meta property="og:title" content="Shane Niemeyer · Training is the process of health">
-<meta property="og:description" content="Strength and conditioning coach in Boulder County, Colorado. Training is not working out: it is structured, progressive and directed toward outcomes, and it changes who we are.">
+<meta property="og:title" content="Personal Training &amp; Strength Coaching in Boulder, CO | Shane Niemeyer">
+<meta property="og:description" content="Personal training, strength and conditioning, and VO2 testing in Boulder County, Colorado. When we change what we are capable of, we change the world that is available to us.">
 <meta property="og:url" content="https://shaneniemeyer.com/">
 <meta property="og:image" content="https://shaneniemeyer.com/share.png">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#14110F">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Shane Niemeyer", "url": "https://shaneniemeyer.com/", "image": "https://shaneniemeyer.com/share.png", "email": "shane@shaneniemeyer.com", "areaServed": {"@type": "AdministrativeArea", "name": "Boulder County, Colorado"}, "founder": {"@type": "Person", "name": "Shane Niemeyer", "jobTitle": "Strength and conditioning coach", "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certified Strength and Conditioning Specialist (CSCS), NSCA"}, {"@type": "EducationalOccupationalCredential", "name": "Performance Enhancement Specialist (PES), NASM"}, {"@type": "EducationalOccupationalCredential", "name": "Corrective Exercise Specialist (CES), NASM"}]}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Personal training"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Online coaching"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "VO2 testing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Resting metabolic rate testing"}}]}</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -282,6 +283,15 @@ form.contact { display: grid; gap: 14px; background: var(--surface); border: 1px
 .checklist li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .checklist li strong { font-family: var(--display); font-weight: 700; }
 
+/* how we start: four steps in order */
+.starts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: st; }
+.starts li { counter-increment: st; border-top: 3px solid var(--accent); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.starts li::before { content: counter(st); font-family: var(--display); font-stretch: 120%; font-weight: 850; font-size: 1.7rem; line-height: 1; color: var(--accent); }
+@media (max-width: 920px) { .starts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .starts { grid-template-columns: 1fr; } }
+.lead-offer { grid-column: 1 / -1; border-top: 3px solid var(--accent); }
+#start { scroll-margin-top: 96px; }
+
 /* start-here ramp */
 .ramp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ramp div { border-top: 3px solid var(--accent); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
@@ -530,12 +540,12 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="work/" data-nav="work">Coaching</a></li>
         <li><a href="story/" data-nav="story">Story</a></li>
         <li><a href="doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="process/" data-nav="process">Process</a></li>
         <li><a href="library/" data-nav="library">Library</a></li>
         <li><a href="writing/" data-nav="writing">Writing</a></li>
-        <li><a href="work/" data-nav="work">Work with Shane</a></li>
         <li><a href="providers/" data-nav="providers">For Providers</a></li>
       </ul>
     </nav>
@@ -553,45 +563,26 @@ header.site { background: var(--surface); }
         <h1>Training is the process of health.</h1>
         <p class="lead measure">We reclaim lost capability and develop latent potential. This is the work of transformation. Truly. This work changes who we are, largely by changing what we are capable of.</p>
         <div class="actions">
-          <a class="btn primary" href="process/">See how we work</a>
-          <a class="btn ghost" href="work/">Work with Shane</a>
+          <a class="btn primary" href="work/#start">Start a conversation</a>
+          <a class="btn ghost" href="process/">See how we work</a>
         </div>
       </div>
     </div>
   </section>
 
   <section class="band surface">
-    <div class="wrap quote">
-      <blockquote>“A healthy man wants a thousand things. A sick man wants only one.”</blockquote>
-      <cite>Proverb</cite>
-      <p class="lead measure">Health and wellbeing is a process, and fitness is the absolute bedrock of that process. Training is not “working out.” It is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness, which are among the strongest predictors of health and longevity.</p>
+    <div class="wrap stack-lg">
+      <div class="record">
+        <div><span class="num">20+</span><span class="what">years as a strength and conditioning coach</span></div>
+        <div><span class="num">5×</span><span class="what">Ironman World Championship qualifier, Kona</span></div>
+        <div><span class="num">9:16</span><span class="what">fastest Ironman, Ironman Texas</span></div>
+        <div><span class="num" style="font-size:clamp(1rem,1.75vw,1.45rem);line-height:1.5;white-space:nowrap;font-stretch:100%">CSCS · PES · CES</span><span class="what">certifications</span></div>
+      </div>
+      <p class="lead measure">Professional and college athletes. People in their late 80s living with dementia. Cancer patients. People who have lost hundreds of pounds. The same principles, applied across the whole range of the human condition.</p>
     </div>
   </section>
 
-  <section class="band moment">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Whatever your age. Wherever you are.</p>
-        <h2>Set it down.</h2>
-        <p class="lead">What you fear. What you think you can or can't do. Who you've been told you are.</p>
-      </div>
-      <div class="stack-lg">
-        <p class="measure">The past matters only insofar as it informs where we begin. It tells us where you're starting. It doesn't tell us who you are.</p>
-        <p class="lead">The only thing that matters is now, and what's next.</p>
-        <p class="measure">This is the story of your life, and it's being written right now. You're the author. You can edit it. You can develop the main character. You can cut the old stories that aren't serving the plot.</p>
-        <p class="measure"><strong>So let's start with who you could become.</strong> How do you want to feel? How do you want your body to look, feel and move? What do you want your life to look like a year from now? Let your imagination run. That picture is what pulls you forward.</p>
-        <p class="measure"><strong>Then we train toward it.</strong></p>
-        <div class="ramp">
-          <div><span class="t">A couple of weeks</span><p>We're starting to feel better.</p></div>
-          <div><span class="t">Two months</span><p>We're a lot better than we were.</p></div>
-          <div><span class="t">Several months</span><p>We can be a completely different person.</p></div>
-        </div>
-        <div class="actions"><a class="btn primary" href="work/">Start here</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band surface">
+  <section class="band">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">In training</p>
@@ -635,36 +626,74 @@ header.site { background: var(--surface); }
     </div>
   </section>
 
-  <section class="band surface moment">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">The story</p>
-        <h2>From a prison cell to the lava fields of Kona.</h2>
+  <section class="band surface">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Coaching</p>
+        <h2>In person in Boulder County. Online wherever you train.</h2>
       </div>
-      <div class="stack">
-        <p class="lead">I understand, more deeply than most, how unwell a human being can be. I also know how far one can come.</p>
-        <div class="actions"><a class="btn ghost" href="story/">Read the story</a></div>
+      <div class="shelf">
+        <a href="work/#start"><p class="eyebrow">In person · Boulder County</p><h3>Concierge coaching</h3><p class="muted">One-on-one personal training with me, and every workout in between mapped out for you. Prime session times run on a waiting list.</p><span class="go">Join the waiting list →</span></a>
+        <a href="work/"><p class="eyebrow">Online</p><h3>Your training, written every week</h3><p class="muted">The same method, built around your time, your access and your preferences. We adjust it together as you adapt.</p><span class="go">Online coaching →</span></a>
+        <a href="work/"><p class="eyebrow">The Lab</p><h3>VO2 and metabolic testing</h3><p class="muted">I prepare you for the test, run it, and turn the results into your training zones.</p><span class="go">Testing →</span></a>
       </div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap stack-lg">
-      <div class="record">
-        <div><span class="num">20+</span><span class="what">years as a strength and conditioning coach</span></div>
-        <div><span class="num">5×</span><span class="what">Ironman World Championship qualifier, Kona</span></div>
-        <div><span class="num">9:16</span><span class="what">fastest Ironman, Ironman Texas</span></div>
-        <div><span class="num" style="font-size:clamp(1.3rem,2.6vw,1.9rem)">CSCS · PES · CES</span><span class="what">certifications</span></div>
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">Day one, and after</p>
+        <h2>What happens when we start?</h2>
       </div>
-      <p class="lead measure">Professional and college athletes. People in their late 80s living with dementia. Cancer patients. People who have lost hundreds of pounds. The same principles, applied across the whole range of the human condition.</p>
+      <ol class="starts">
+        <li><h3>We talk.</h3><p class="muted">Your injury history. How you feel, physically and about life in general. Your sleep. How you eat. What you want, and what gets in the way.</p></li>
+        <li><h3>We train.</h3><p class="muted">The first session is a workout that is also an assessment. I modify movements on the spot, according to what I see.</p></li>
+        <li><h3>I build your plan.</h3><p class="muted">Completely unique to you. Strength and aerobic work, around the time you have and what you can realistically commit to.</p></li>
+        <li><h3>We adapt as you adapt.</h3><p class="muted">As your capability grows, the work changes with it. Recovery is built in, because that is where fitness shows up.</p></li>
+      </ol>
+      <p class="pull measure">Across more than twenty years and hundreds of clients, I can count fewer than 10 injuries caused by training.</p>
+      <div class="actions"><a class="btn primary" href="work/#start">Start a conversation</a><a class="btn ghost" href="process/">Read the whole process</a></div>
+    </div>
+  </section>
+
+  <section class="band moment">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Whatever your age. Wherever you are.</p>
+        <h2>Set it down.</h2>
+        <p class="lead">What you fear. What you think you can or can't do. Who you've been told you are.</p>
+      </div>
+      <div class="stack-lg">
+        <p class="measure">The past matters only insofar as it informs where we begin. It tells us where you're starting. It doesn't tell us who you are.</p>
+        <p class="lead">The only thing that matters is now, and what's next.</p>
+        <p class="measure">This is the story of your life, and it's being written right now. You're the author. You can edit it. You can develop the main character. You can cut the old stories that aren't serving the plot.</p>
+        <p class="measure"><strong>So let's start with who you could become.</strong> How do you want to feel? How do you want your body to look, feel and move? What do you want your life to look like a year from now? Let your imagination run. That picture is what pulls you forward.</p>
+        <p class="measure"><strong>Then we train toward it.</strong></p>
+        <div class="ramp">
+          <div><span class="t">A couple of weeks</span><p>We're starting to feel better.</p></div>
+          <div><span class="t">Two months</span><p>We're a lot better than we were.</p></div>
+          <div><span class="t">Several months</span><p>We can be a completely different person.</p></div>
+        </div>
+        <div class="actions"><a class="btn primary" href="work/#start">Start here</a></div>
+      </div>
     </div>
   </section>
 
   <section class="band surface">
+    <div class="wrap quote">
+      <blockquote>“A healthy man wants a thousand things. A sick man wants only one.”</blockquote>
+      <cite>Proverb</cite>
+      <p class="lead measure">Health and wellbeing is a process, and fitness is the absolute bedrock of that process. Training is not “working out.” It is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness, which are among the strongest predictors of health and longevity.</p>
+    </div>
+  </section>
+
+  <section class="band">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">The doctrine</p>
         <h2>What we believe about training</h2>
+        <p class="lead measure">We have largely eliminated the necessity for physical exertion without eliminating our biological dependence on it.</p>
       </div>
       <div class="principles">
         <article><h3>Training is a way of being</h3><p class="muted">Not a program we finish. A practice built into the fabric of daily life.</p></article>
@@ -678,7 +707,20 @@ header.site { background: var(--surface); }
     </div>
   </section>
 
-  <section class="band">
+  <section class="band moment">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">The story</p>
+        <h2>From a prison cell to the lava fields of Kona.</h2>
+      </div>
+      <div class="stack">
+        <p class="lead">I understand, more deeply than most, how unwell a human being can be. I also know how far one can come.</p>
+        <div class="actions"><a class="btn ghost" href="story/">Read the story</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">The Library</p>
@@ -693,7 +735,7 @@ header.site { background: var(--surface); }
     </div>
   </section>
 
-  <section class="band surface">
+  <section class="band">
     <div class="wrap split">
       <div class="stack">
         <p class="eyebrow">Writing</p>
@@ -716,19 +758,17 @@ header.site { background: var(--surface); }
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Ways in</p>
-        <h2>Work with Shane</h2>
+  <section class="band moment">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Start here</p>
+        <h2>What do you want to be capable of?</h2>
       </div>
-      <div class="ways">
-        <a href="work/"><h3>Coaching</h3><p class="muted">Concierge coaching in person, and programming mapped out online.</p><span class="go">Coaching →</span></a>
-        <a href="work/"><h3>The Lab</h3><p class="muted">VO2 and resting metabolic rate testing, prepared for and interpreted.</p><span class="go">Testing →</span></a>
-        <a href="work/"><h3>Retreats</h3><p class="muted">Co-led with Dr. Jill Carnahan. Spring 2027.</p><span class="go">Retreats →</span></a>
-        <a href="work/"><h3>Speaking</h3><p class="muted">How far a human being can come, and what it takes.</p><span class="go">Speaking →</span></a>
+      <div class="stack">
+        <p class="lead">When we change what we are capable of, we change the world that is available to us.</p>
+        <p>Tell me where you are. A few lines are enough. We'll start from there.</p>
+        <div class="actions"><a class="btn primary" href="work/#start">Start a conversation</a><a class="btn ghost" href="providers/">For healthcare providers</a></div>
       </div>
-      <div class="actions" style="margin-top:1.75rem"><a class="btn ghost" href="providers/">For healthcare providers</a></div>
     </div>
   </section>
 
@@ -739,7 +779,7 @@ header.site { background: var(--surface); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Shane Niemeyer · Boulder County, Colorado</span>
-    <span><a href="doctrine/">Doctrine</a> · <a href="process/">Process</a> · <a href="library/">Library</a> · <a href="writing/">Writing</a> · <a href="weekly/">Weekly Email</a> · <a href="providers/">For Providers</a> · <a href="privacy/">Privacy</a></span>
+    <span><a href="work/">Coaching</a> · <a href="doctrine/">Doctrine</a> · <a href="process/">Process</a> · <a href="library/">Library</a> · <a href="writing/">Writing</a> · <a href="weekly/">Weekly Email</a> · <a href="providers/">For Providers</a> · <a href="privacy/">Privacy</a></span>
   </div>
 </footer>
 
@@ -787,6 +827,8 @@ header.site { background: var(--surface); }
       var t = document.getElementById(a.getAttribute('data-jump'));
       if (!t) return;
       e.preventDefault();
+      var want = a.getAttribute('data-interest'), sel = document.getElementById('c-interest');
+      if (want && sel) sel.value = want;
       t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });

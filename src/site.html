@@ -262,6 +262,15 @@ form.contact { display: grid; gap: 14px; background: var(--surface); border: 1px
 .checklist li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .checklist li strong { font-family: var(--display); font-weight: 700; }
 
+/* how we start: four steps in order */
+.starts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: st; }
+.starts li { counter-increment: st; border-top: 3px solid var(--accent); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.starts li::before { content: counter(st); font-family: var(--display); font-stretch: 120%; font-weight: 850; font-size: 1.7rem; line-height: 1; color: var(--accent); }
+@media (max-width: 920px) { .starts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .starts { grid-template-columns: 1fr; } }
+.lead-offer { grid-column: 1 / -1; border-top: 3px solid var(--accent); }
+#start { scroll-margin-top: 96px; }
+
 /* start-here ramp */
 .ramp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ramp div { border-top: 3px solid var(--accent); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
@@ -449,12 +458,12 @@ footer.site a { color: var(--muted); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="#work" data-nav="work">Coaching</a></li>
         <li><a href="#story" data-nav="story">Story</a></li>
         <li><a href="#doctrine" data-nav="doctrine">Doctrine</a></li>
         <li><a href="#process" data-nav="process">Process</a></li>
         <li><a href="#library" data-nav="library">Library</a></li>
         <li><a href="#writing" data-nav="writing">Writing</a></li>
-        <li><a href="#work" data-nav="work">Work with Shane</a></li>
         <li><a href="#providers" data-nav="providers">For Providers</a></li>
       </ul>
     </nav>
@@ -472,45 +481,26 @@ footer.site a { color: var(--muted); }
         <h1>Training is the process of health.</h1>
         <p class="lead measure">We reclaim lost capability and develop latent potential. This is the work of transformation. Truly. This work changes who we are, largely by changing what we are capable of.</p>
         <div class="actions">
-          <a class="btn primary" href="#process">See how we work</a>
-          <a class="btn ghost" href="#work">Work with Shane</a>
+          <a class="btn primary" href="#work/start">Start a conversation</a>
+          <a class="btn ghost" href="#process">See how we work</a>
         </div>
       </div>
     </div>
   </section>
 
   <section class="band surface">
-    <div class="wrap quote">
-      <blockquote>“A healthy man wants a thousand things. A sick man wants only one.”</blockquote>
-      <cite>Proverb</cite>
-      <p class="lead measure">Health and wellbeing is a process, and fitness is the absolute bedrock of that process. Training is not “working out.” It is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness, which are among the strongest predictors of health and longevity.</p>
+    <div class="wrap stack-lg">
+      <div class="record">
+        <div><span class="num">20+</span><span class="what">years as a strength and conditioning coach</span></div>
+        <div><span class="num">5×</span><span class="what">Ironman World Championship qualifier, Kona</span></div>
+        <div><span class="num">9:16</span><span class="what">fastest Ironman, Ironman Texas</span></div>
+        <div><span class="num" style="font-size:clamp(1rem,1.75vw,1.45rem);line-height:1.5;white-space:nowrap;font-stretch:100%">CSCS · PES · CES</span><span class="what">certifications</span></div>
+      </div>
+      <p class="lead measure">Professional and college athletes. People in their late 80s living with dementia. Cancer patients. People who have lost hundreds of pounds. The same principles, applied across the whole range of the human condition.</p>
     </div>
   </section>
 
-  <section class="band moment">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Whatever your age. Wherever you are.</p>
-        <h2>Set it down.</h2>
-        <p class="lead">What you fear. What you think you can or can't do. Who you've been told you are.</p>
-      </div>
-      <div class="stack-lg">
-        <p class="measure">The past matters only insofar as it informs where we begin. It tells us where you're starting. It doesn't tell us who you are.</p>
-        <p class="lead">The only thing that matters is now, and what's next.</p>
-        <p class="measure">This is the story of your life, and it's being written right now. You're the author. You can edit it. You can develop the main character. You can cut the old stories that aren't serving the plot.</p>
-        <p class="measure"><strong>So let's start with who you could become.</strong> How do you want to feel? How do you want your body to look, feel and move? What do you want your life to look like a year from now? Let your imagination run. That picture is what pulls you forward.</p>
-        <p class="measure"><strong>Then we train toward it.</strong></p>
-        <div class="ramp">
-          <div><span class="t">A couple of weeks</span><p>We're starting to feel better.</p></div>
-          <div><span class="t">Two months</span><p>We're a lot better than we were.</p></div>
-          <div><span class="t">Several months</span><p>We can be a completely different person.</p></div>
-        </div>
-        <div class="actions"><a class="btn primary" href="#work">Start here</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band surface">
+  <section class="band">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">In training</p>
@@ -554,36 +544,74 @@ footer.site a { color: var(--muted); }
     </div>
   </section>
 
-  <section class="band surface moment">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">The story</p>
-        <h2>From a prison cell to the lava fields of Kona.</h2>
+  <section class="band surface">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Coaching</p>
+        <h2>In person in Boulder County. Online wherever you train.</h2>
       </div>
-      <div class="stack">
-        <p class="lead">I understand, more deeply than most, how unwell a human being can be. I also know how far one can come.</p>
-        <div class="actions"><a class="btn ghost" href="#story">Read the story</a></div>
+      <div class="shelf">
+        <a href="#work/start"><p class="eyebrow">In person · Boulder County</p><h3>Concierge coaching</h3><p class="muted">One-on-one personal training with me, and every workout in between mapped out for you. Prime session times run on a waiting list.</p><span class="go">Join the waiting list →</span></a>
+        <a href="#work"><p class="eyebrow">Online</p><h3>Your training, written every week</h3><p class="muted">The same method, built around your time, your access and your preferences. We adjust it together as you adapt.</p><span class="go">Online coaching →</span></a>
+        <a href="#work"><p class="eyebrow">The Lab</p><h3>VO2 and metabolic testing</h3><p class="muted">I prepare you for the test, run it, and turn the results into your training zones.</p><span class="go">Testing →</span></a>
       </div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap stack-lg">
-      <div class="record">
-        <div><span class="num">20+</span><span class="what">years as a strength and conditioning coach</span></div>
-        <div><span class="num">5×</span><span class="what">Ironman World Championship qualifier, Kona</span></div>
-        <div><span class="num">9:16</span><span class="what">fastest Ironman, Ironman Texas</span></div>
-        <div><span class="num" style="font-size:clamp(1.3rem,2.6vw,1.9rem)">CSCS · PES · CES</span><span class="what">certifications</span></div>
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">Day one, and after</p>
+        <h2>What happens when we start?</h2>
       </div>
-      <p class="lead measure">Professional and college athletes. People in their late 80s living with dementia. Cancer patients. People who have lost hundreds of pounds. The same principles, applied across the whole range of the human condition.</p>
+      <ol class="starts">
+        <li><h3>We talk.</h3><p class="muted">Your injury history. How you feel, physically and about life in general. Your sleep. How you eat. What you want, and what gets in the way.</p></li>
+        <li><h3>We train.</h3><p class="muted">The first session is a workout that is also an assessment. I modify movements on the spot, according to what I see.</p></li>
+        <li><h3>I build your plan.</h3><p class="muted">Completely unique to you. Strength and aerobic work, around the time you have and what you can realistically commit to.</p></li>
+        <li><h3>We adapt as you adapt.</h3><p class="muted">As your capability grows, the work changes with it. Recovery is built in, because that is where fitness shows up.</p></li>
+      </ol>
+      <p class="pull measure">Across more than twenty years and hundreds of clients, I can count fewer than 10 injuries caused by training.</p>
+      <div class="actions"><a class="btn primary" href="#work/start">Start a conversation</a><a class="btn ghost" href="#process">Read the whole process</a></div>
+    </div>
+  </section>
+
+  <section class="band moment">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Whatever your age. Wherever you are.</p>
+        <h2>Set it down.</h2>
+        <p class="lead">What you fear. What you think you can or can't do. Who you've been told you are.</p>
+      </div>
+      <div class="stack-lg">
+        <p class="measure">The past matters only insofar as it informs where we begin. It tells us where you're starting. It doesn't tell us who you are.</p>
+        <p class="lead">The only thing that matters is now, and what's next.</p>
+        <p class="measure">This is the story of your life, and it's being written right now. You're the author. You can edit it. You can develop the main character. You can cut the old stories that aren't serving the plot.</p>
+        <p class="measure"><strong>So let's start with who you could become.</strong> How do you want to feel? How do you want your body to look, feel and move? What do you want your life to look like a year from now? Let your imagination run. That picture is what pulls you forward.</p>
+        <p class="measure"><strong>Then we train toward it.</strong></p>
+        <div class="ramp">
+          <div><span class="t">A couple of weeks</span><p>We're starting to feel better.</p></div>
+          <div><span class="t">Two months</span><p>We're a lot better than we were.</p></div>
+          <div><span class="t">Several months</span><p>We can be a completely different person.</p></div>
+        </div>
+        <div class="actions"><a class="btn primary" href="#work/start">Start here</a></div>
+      </div>
     </div>
   </section>
 
   <section class="band surface">
+    <div class="wrap quote">
+      <blockquote>“A healthy man wants a thousand things. A sick man wants only one.”</blockquote>
+      <cite>Proverb</cite>
+      <p class="lead measure">Health and wellbeing is a process, and fitness is the absolute bedrock of that process. Training is not “working out.” It is structured and directed toward outcomes. It is progressive in nature, and periodized to develop strength and fitness, which are among the strongest predictors of health and longevity.</p>
+    </div>
+  </section>
+
+  <section class="band">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">The doctrine</p>
         <h2>What we believe about training</h2>
+        <p class="lead measure">We have largely eliminated the necessity for physical exertion without eliminating our biological dependence on it.</p>
       </div>
       <div class="principles">
         <article><h3>Training is a way of being</h3><p class="muted">Not a program we finish. A practice built into the fabric of daily life.</p></article>
@@ -597,7 +625,20 @@ footer.site a { color: var(--muted); }
     </div>
   </section>
 
-  <section class="band">
+  <section class="band moment">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">The story</p>
+        <h2>From a prison cell to the lava fields of Kona.</h2>
+      </div>
+      <div class="stack">
+        <p class="lead">I understand, more deeply than most, how unwell a human being can be. I also know how far one can come.</p>
+        <div class="actions"><a class="btn ghost" href="#story">Read the story</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">The Library</p>
@@ -612,7 +653,7 @@ footer.site a { color: var(--muted); }
     </div>
   </section>
 
-  <section class="band surface">
+  <section class="band">
     <div class="wrap split">
       <div class="stack">
         <p class="eyebrow">Writing</p>
@@ -635,19 +676,17 @@ footer.site a { color: var(--muted); }
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Ways in</p>
-        <h2>Work with Shane</h2>
+  <section class="band moment">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Start here</p>
+        <h2>What do you want to be capable of?</h2>
       </div>
-      <div class="ways">
-        <a href="#work"><h3>Coaching</h3><p class="muted">Concierge coaching in person, and programming mapped out online.</p><span class="go">Coaching →</span></a>
-        <a href="#work"><h3>The Lab</h3><p class="muted">VO2 and resting metabolic rate testing, prepared for and interpreted.</p><span class="go">Testing →</span></a>
-        <a href="#work"><h3>Retreats</h3><p class="muted">Co-led with Dr. Jill Carnahan. Spring 2027.</p><span class="go">Retreats →</span></a>
-        <a href="#work"><h3>Speaking</h3><p class="muted">How far a human being can come, and what it takes.</p><span class="go">Speaking →</span></a>
+      <div class="stack">
+        <p class="lead">When we change what we are capable of, we change the world that is available to us.</p>
+        <p>Tell me where you are. A few lines are enough. We'll start from there.</p>
+        <div class="actions"><a class="btn primary" href="#work/start">Start a conversation</a><a class="btn ghost" href="#providers">For healthcare providers</a></div>
       </div>
-      <div class="actions" style="margin-top:1.75rem"><a class="btn ghost" href="#providers">For healthcare providers</a></div>
     </div>
   </section>
 
@@ -856,41 +895,44 @@ footer.site a { color: var(--muted); }
 <!-- ================= WORK ================= -->
 <div class="view" data-view="work" hidden>
   <section class="page-head"><div class="wrap">
-    <p class="eyebrow">Work with Shane</p>
+    <p class="eyebrow">Coaching &amp; testing · Boulder County, Colorado</p>
     <h1>You can feel and function much, much better.</h1>
-    <p class="lead measure">What you can achieve depends on where you start and what you aspire to. I work mostly with clients in their 50s through their 80s, and with athletes of every age.</p>
+    <p class="lead measure">What you can achieve depends on where you start and what you aspire to. I coach in person in Boulder County, and online. I work with every age. Most of my clients are in their 30s through their mid-80s, and I coach young athletes too.</p>
+    <div class="actions"><a class="btn primary" href="#work" data-jump="start">Start a conversation</a></div>
   </div></section>
 
   <section class="band"><div class="wrap offers">
-    <article class="offer">
-      <p class="eyebrow">Coaching</p>
+    <article class="offer lead-offer">
+      <p class="eyebrow">In person · Boulder County</p>
       <h2>Concierge coaching</h2>
-      <p>In person, with programming mapped out for your training on your own. Built around your time, your access and your preferences, and progressed for life.</p>
+      <p>One-on-one personal training, with programming mapped out for your training on your own. Built around your time, your access and your preferences, and progressed for life.</p>
+      <ul><li>Sessions in person, with me</li><li>Every workout in between, written for you</li><li>Strength and aerobic training, with recovery weeks built in</li><li>I work alongside your physician when you need it</li></ul>
+      <p>Prime session times run on a waiting list.</p>
+      <div class="actions"><a class="btn primary" href="#work" data-jump="start" data-interest="In-person coaching (waiting list)">Join the waiting list</a></div>
+    </article>
+    <article class="offer">
+      <p class="eyebrow">Online</p>
+      <h2>Online coaching</h2>
+      <p>The same method, wherever you train. I write your training every week, and we adjust it together as you adapt.</p>
+      <ul><li>Your workouts laid out in TrainingPeaks</li><li>Built around the time and equipment you have</li><li>Your feedback shapes the next week</li></ul>
+      <div class="actions"><a class="btn ghost" href="#work" data-jump="start" data-interest="Online coaching">Ask about online coaching</a></div>
     </article>
     <article class="offer">
       <p class="eyebrow">The Lab</p>
       <h2>Metabolic testing</h2>
       <p>VO2 and resting metabolic rate testing on a metabolic cart, with a full read of your substrate utilization: how your body uses fat and carbohydrate as intensity climbs.</p>
       <ul><li>Prepared for the test before you take it</li><li>Results turned into training zones</li><li>Re-tested as you progress</li></ul>
-    </article>
-    <article class="offer">
-      <p class="eyebrow">Retreats</p>
-      <h2>With Dr. Jill Carnahan</h2>
-      <p>Co-led with functional medicine physician Dr. Jill Carnahan. Metabolic testing, training and education, contemplative practice and nervous system regulation.</p>
-      <p class="cite-line"><span class="tag draft">Spring 2027 · dates TBA</span></p>
-    </article>
-    <article class="offer">
-      <p class="eyebrow">Speaking</p>
-      <h2>How far a human being can come</h2>
-      <p>Talks on transformation, training as medicine, and training for life after 40. For organizations, recovery communities, healthcare and athletes.</p>
+      <div class="actions"><a class="btn ghost" href="#work" data-jump="start" data-interest="Metabolic testing">Ask about testing</a></div>
     </article>
   </div></section>
 
-  <section class="band surface"><div class="wrap split">
+  <section class="band surface"><div class="wrap split" id="start">
     <div class="stack">
       <p class="eyebrow">Start here</p>
       <h2>Tell me where you are.</h2>
-      <p class="muted measure">A few lines is enough. We'll start from there.</p>
+      <p class="measure">A few lines are enough. We'll start from there.</p>
+      <h3 style="margin-top:1rem">How the waiting list works</h3>
+      <p class="muted measure">Tell me when you can train and what you want to be capable of. When a session time opens, I go to the list first and look for the right fit. If you don't want to wait, we can start with online coaching.</p>
     </div>
     <form class="contact" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="contact">
@@ -899,16 +941,45 @@ footer.site a { color: var(--muted); }
         <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
       </div>
-      <div class="field">
-        <label for="c-interest">I'm interested in</label>
-        <select id="c-interest" name="interest">
-          <option>Coaching</option><option>Metabolic testing</option><option>Retreats</option><option>Speaking</option><option>Referring a patient</option>
-        </select>
+      <div class="two">
+        <div class="field"><label for="c-phone">Phone (optional)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="c-town">Town (optional)</label><input id="c-town" name="town" autocomplete="address-level2"></div>
       </div>
-      <div class="field"><label for="c-msg">Where are you now, and where do you want to be?</label><textarea id="c-msg" name="message"></textarea></div>
+      <div class="two">
+        <div class="field">
+          <label for="c-interest">I'm interested in</label>
+          <select id="c-interest" name="interest">
+            <option>In-person coaching (waiting list)</option><option>Online coaching</option><option>Metabolic testing</option><option>Retreats</option><option>Speaking</option><option>Referring a patient</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-times">When you can train</label>
+          <select id="c-times" name="training-times">
+            <option>Flexible</option><option>Early morning</option><option>Mid-morning</option><option>Midday</option><option>Afternoon</option><option>Evening</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="c-msg">Where are you now, and what do you want to be capable of?</label><textarea id="c-msg" name="message" aria-describedby="c-note"></textarea></div>
+      <p class="muted" id="c-note">Please don't send medical records or test results here. We'll go over those together.</p>
       <div class="actions"><button class="btn primary" type="submit">Send</button></div>
       <p class="form-status" id="c-status" aria-live="polite"></p>
     </form>
+  </div></section>
+
+  <section class="band"><div class="wrap offers two-up">
+    <article class="offer">
+      <p class="eyebrow">Speaking</p>
+      <h2>How far a human being can come</h2>
+      <p>Talks on transformation, training as medicine, and training for life after 40. For organizations, recovery communities, healthcare and athletes.</p>
+      <div class="actions"><a class="btn ghost" href="#work" data-jump="start" data-interest="Speaking">Ask about speaking</a></div>
+    </article>
+    <article class="offer">
+      <p class="eyebrow">Retreats</p>
+      <h2>With Dr. Jill Carnahan</h2>
+      <p>Co-led with functional medicine physician Dr. Jill Carnahan. Metabolic testing, training and education, contemplative practice and nervous system regulation.</p>
+      <p class="cite-line"><span class="tag draft">Spring 2027 · dates TBA</span></p>
+      <div class="actions"><a class="btn ghost" href="#work" data-jump="start" data-interest="Retreats">Ask about retreats</a></div>
+    </article>
   </div></section>
 </div>
 
@@ -924,7 +995,7 @@ footer.site a { color: var(--muted); }
     <div class="stack"><p class="eyebrow">What a referral gets</p><h2>Evidence, safety and communication</h2></div>
     <ul class="checklist">
       <li><strong>Screening before the first session</strong><span class="muted">Injury history, how the patient feels physically and about life, sleep, nutrition, goals and obstacles.</span></li>
-      <li><strong>Progression by the slowest-adapting tissue</strong><span class="muted">Training errors are the leading cause of overuse injury. We design them out.</span></li>
+      <li><strong>Progression by the slowest-adapting tissue</strong><span class="muted">We move at the pace of the slowest tissue. Across more than twenty years and hundreds of clients, I can count fewer than 10 injuries caused by training.</span></li>
       <li><strong>Objective measures</strong><span class="muted">VO2 and resting metabolic rate testing with substrate utilization, after the patient is prepared for it.</span></li>
       <li><strong>Outcome reporting to the referring provider</strong><span class="muted">We agree on the measures and the reporting schedule with you.</span></li>
       <li><strong>Experience across the range</strong><span class="muted">Cancer patients, older adults living with dementia, major weight loss, and professional athletes.</span></li>
@@ -935,7 +1006,7 @@ footer.site a { color: var(--muted); }
     <div class="stack"><p class="eyebrow">Credentials</p><h2>20+ years in strength and conditioning</h2></div>
     <div class="stack">
       <p class="measure">Certified Strength and Conditioning Specialist (CSCS, NSCA). Performance Enhancement Specialist (PES) and Corrective Exercise Specialist (CES), NASM.</p>
-      <div class="actions"><a class="btn ghost" href="#evidence">See the evidence</a><a class="btn ghost" href="#work">Refer a patient</a></div>
+      <div class="actions"><a class="btn ghost" href="#evidence">See the evidence</a><a class="btn ghost" href="#work/start">Refer a patient</a></div>
       <p class="cite-line"><span class="tag draft">One-page referral sheet coming</span></p>
     </div>
   </div></section>
@@ -1031,7 +1102,7 @@ footer.site a { color: var(--muted); }
       <li><a class="post-item" href="#capable">
         <span class="meta">Doctrine · In practice</span>
         <div class="text"><h3>Capable</h3><span class="muted">When we reclaim what's been lost, it changes who we are.</span></div>
-        <span class="state">7 min read</span>
+        <span class="state">6 min read</span>
       </a></li>
       <li><a class="post-item" href="#never-easy-never-hard">
         <span class="meta">Process · Science</span>
@@ -1067,71 +1138,54 @@ footer.site a { color: var(--muted); }
     <p class="eyebrow">Doctrine · In practice</p>
     <h1>Capable</h1>
     <p class="lead">What do we want to be capable of?</p>
-    <p class="cite-line">Shane Niemeyer · 7 min read</p>
+    <p class="cite-line">Shane Niemeyer · 6 min read</p>
   </div></section>
 
   <section class="band"><div class="wrap narrow post-body">
-    <p>Happy New Year. Before the noise around resolutions starts, and long before it evaporates, I want you to give this some thought. What do we want to be capable of?</p>
-    <p>The questions matter more than the answers. Questions establish our direction.</p>
-    <p>A woman in her 80s came to me prone to falls, with very poor balance, afraid of the physical world. After a year she was almost unrecognizable: roughly five to six times stronger, with far more aerobic capacity, able to get down to the ground and back up. There's a light on in her eyes now.</p>
-    <p>I continue to be astounded by the adaptive and transformative nature of our systems. My own life stands as the first example. I was so far gone, and training made me a different person. I have witnessed hundreds of similar transformations since, just differing in degree.</p>
+    <p>I couldn't walk up a flight of stairs.</p>
+    <p>It's been a long time since I've thought about it. The facility I was in prohibited me from having a top bunk because it was a health risk. My lungs were so destroyed from the substances I exposed them to, and the frequency with which I did it. The truth is, I really didn't have any physical capability at all. I was 50 or 60 pounds overweight. And completely destroyed. In every way. I couldn't read or remember a sentence, let alone construct one. I certainly couldn't do three push-ups, or any kind of squatting.</p>
+    <p>Thinking back on it, it was pretty horrific, to feel that bad. I was coming off substances, which is an excruciating experience that almost defies description. I was in the fires of my own hell. Really. And when the worst of the detox had passed, I still had very little capability.</p>
+    <p>But I just began.</p>
+    <p>I think the first time that I did anything, it was something like a couple of push-ups on my knees, a few sit-ups, and something that looked like some squats. I had time. I didn't have interference from any outside noise. And I was in a controlled environment with little to do. In many ways, jail, and what would eventually become a prison sentence, was a gift. It wasn't what I wanted, but it sure as hell was what I needed.</p>
+    <p>As the fog began to dissipate, my energy slowly returned. And I continued in a slow and progressive way, such that within two months I was feeling completely different. And within five or six months, I was a fundamentally different person.</p>
+    <p>While I was awaiting sentencing, I had access to a flight of stairs. I would run up and down those stairs for 45 or 60 minutes at a time, between two different strength sessions.</p>
+    <p>I had access to an exercise yard that was more like a human kennel. If I remember right, it was something like 30 or 35 laps to run a mile. Later I would lose access to all of that, and be confined to a cell for long periods of time. But I did what I could, in place, all calisthenics. Every now and then I would have a cellmate, and we would do sheet-assisted and body-weight-assisted exercises. I just chipped away. This is how it began.</p>
+    <p>It's hard to imagine, looking back, that within about five years of getting out, I qualified for my pro card at Wildflower Triathlon. What I was able to do, given where I started, is still astonishing to me. I'm not a talented athlete. My physiology had been completely abused and neglected. It's simply a demonstration that consistency across long periods of time can produce tremendous outcomes.</p>
+    <p>It's been many years since those days, but I don't have to move far to touch those memories. And I'm reluctant to talk about my own experience, because it's not about me. It's not about me at all. I probably possess less potential than most. I just did a lot of work across a long period of time, and kept asking the questions, and examining the contents of my mind, in an attempt to transform my life.</p>
+    <p>That's the point of this, not all of the things that I achieved. We can, almost without exception, work towards developing more of our human potential.</p>
+
+    <h2>We become more</h2>
     <p>There is something I say to my older clients a lot of the time. In the beginning, it's about reclaiming lost capability. Then it becomes about developing and extending our capability into new spaces.</p>
-    <p>And then there's the realization. When we reclaim what's been lost, or develop new capability, it fundamentally changes who we are. It makes us less fearful. It increases our sense of worth and self-efficacy in a very real and tangible way.</p>
-    <p>I think we take this for granted. In some ways, it seems so simple. But really sit with it and contemplate it. I am going to stand behind this claim: there is nothing on offer that transforms us more than training. No single commitment, no lifestyle change, psychologically or physically. Of course, this assumes that sleep is adequate and our basic needs are met. But as far as I can tell, nothing else stands on equal footing. Can you think of anything?</p>
-
-    <h2>Able and capable</h2>
-    <p>We use these two words as if they mean the same thing. I don't think they do.</p>
-    <p>Able means enough. I can get up the stairs. I can get up off the ground. I can do it today, if today is a good day.</p>
-    <p>Capable means there's room. I can do it tired, in the wind, on a bad day, and still have something left for someone else.</p>
-
-    <h2>The field</h2>
-    <p>Sometimes I like to think about it as a field. Everything exists out there in the field of possibility, of what's available to us as human beings. And yes, what's available to each one of us looks different. But no one I've met, at least not many, is operating anywhere near their potential as a human being. Very, very few of us are living up to it in any domain. Certainly not in the physical domain.</p>
-    <p>And I count myself in that. I'm not looking down on anyone. I'm just making an observation about what I see in the world, and I think it resonates in most of us because we know it's true.</p>
-    <p>It's a beautiful field, and much of it exists beyond the fence line that hems us in. That fence line represents what's available to us right now. But we can push that fence back. We can collect more of that field, walk around in it, and explore it. And the way that we do that is by challenging ourselves, by not becoming complacent for too long.</p>
-
-    <h2>Comfort, and why we train</h2>
-    <p>We absolutely need comfort. Recovery is essential. But we also need to beware of its dark side. Too much comfort can make us physically and mentally soft. Comfort is where the system can remain exactly as it is.</p>
-    <p>This is why we train. Training is a deliberate, structured exposure to stress, designed to force a specific physiological or psychological adaptation. It's easy to fall into a place where we're just going through the motions, but that is not training. Training is going into each session with clear intention.</p>
-    <p>And we adapt. Strength, balance, explosivity, the ability to focus, the ability to be emotionally centered. You can literally insert anything in that frame. If you apply a stimulus to an organism, and that stimulus doesn't damage or destroy the organism, that organism will adapt.</p>
+    <p>A woman in her 80s came to me prone to falls, with very poor balance, afraid of the physical world. After a year she was almost unrecognizable: roughly five to six times stronger, with far more aerobic capacity, able to get down to the ground and back up. There's a light on in her eyes now.</p>
+    <p>When we develop new capability, or reclaim what's been lost, it fundamentally changes who we are. It makes us less fearful. It increases our sense of worth and self-efficacy in a very real and tangible way. We have more confidence, because we've earned it, through the struggle of developing new capabilities. It changes how we navigate the world. It changes how we interact with other people, because we're more competent.</p>
+    <p>I think we take this for granted. In some ways, it seems so simple. But really sit with it and contemplate it, this concept, or this fact, that we can do things that fundamentally change who we are. We become more through the things that we do.</p>
+    <p><strong>When we change what we are capable of, we change the world that is available to us.</strong></p>
 
     <h2>The bubble</h2>
-    <p>When I'm running, it's like I hit a bubble where I don't want to go anymore. Forty-five minutes or 60 minutes is enough. It's long enough. It's hard enough. It's the space where I would normally call it good.</p>
-    <p>So often I find myself, and I certainly observe my clients, going up against the wall but not pushing through it. When things become too hard, we stop. And often we need to.</p>
-    <p>But sometimes I want to push through. My head goes through that bubble, then my chest, and eventually my body, and I'm walking around beyond the boundary.</p>
-    <p>Usually it's a planned event, something I'm more psychologically prepared for. It's always calculated, never in a way that will hurt me. But several times a year, I need to do something that stretches me, something longer or harder than what I've been doing. In that stretch, in that confrontation with discomfort, that's where growth is going to occur.</p>
-    <p>When we reach, we extend the boundaries of our fitness and our physical capabilities. It transforms who we are, both psychologically and physically.</p>
+    <p>Sometimes we do need to just check the box. Maintenance is good. Rest is good. But there's a difference between maintaining what we have and becoming complacent about it. I don't have anyone who cannot grow, or reach for more, in some way.</p>
+    <p>So often I find myself, and I certainly observe my clients, going up against the wall but not pushing through it. When things become too hard, we stop. Most often, stopping is the right thing. But at planned intervals, we need to continue, just beyond that boundary.</p>
+    <p>When I'm running or swimming, it's as if I hit a bubble where I don't want to go anymore, and 45 minutes or 60 minutes is enough. It's long enough. It's hard enough. It's the space where I would normally call it good. But sometimes I want to push myself through that bubble and move beyond it. Not in a way that will hurt me. It's always calculated. But every six weeks or so, I need to do something that stretches me, something longer or harder than what I've been doing.</p>
+    <p>And in that stretch, in that voluntary confrontation with discomfort, that's where growth happens. That's where we transform.</p>
+    <p>Pull the lens back, and look at the way our workouts string themselves together to manifest a totally different reality and self.</p>
 
-    <h2>When we stop</h2>
-    <p>There's a paradox in everything. This is all about balance. Sometimes we do need to just check the box. That's maintaining, and maintenance is good. Rest is good. And we don't want to reach for too long, because that will very reliably produce a state of overtraining or injury.</p>
-    <p>What I'm talking about is long periods of time where the training is the same and adaptation stops. The point at which I stop stretching is the point at which I start to collapse in on myself, no matter how slowly. My capabilities begin to shrink or stagnate.</p>
-    <p>Think of a river that's moving with clear water. Then a pool of stale water. And eventually that pool becomes stagnant and muddy and overgrown.</p>
-    <p>In 1966, researchers in Dallas put five healthy 20-year-old men to bed for three weeks. Those three weeks took more of their aerobic capacity than the next 30 years of living did. Then, at 50, the same five men trained for six months, and they got it back to about where it had been at 20 (<a class="c" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6814251/" target="_blank" rel="noopener">Mitchell et al., 2019</a>).</p>
-    <p>That's how fast we can lose it. And that's how much we can reclaim.</p>
+    <h2>Stagnation</h2>
+    <p>And the point at which we stop doing that is the point at which we start to collapse in on ourselves, no matter how slowly. We begin to shrink.</p>
+    <p>We're either growing or we're static. And if we're static too long, we become stagnant. Think of a river that's moving, with clear water. Then a pool of stale water. And eventually that pool becomes muddy and overgrown, a place hostile to the growth of the things that live within it.</p>
 
-    <h2>Who we become</h2>
-    <p>Often we need to pull the lens back and look at the way those workouts string themselves together to manifest a totally different person.</p>
-    <p>We become more through the things that we do. It changes how we navigate the world. It changes how we interact with each other, because we're more competent. We have confidence that's been earned. We have less fear. Our physical capabilities shape our experience of the world, and our experience of the world shapes who we become.</p>
-    <p>I cannot think of something more worthy of devoting our life to: realizing all of the undeveloped potential we have, and bringing it forth into the world.</p>
-    <p>Even though I don't express it overtly with my sons, I'm thinking about it all the time.</p>
+    <h2>What I want for my boys</h2>
+    <p>I want my boys to realize as much of their human potential as possible. To think freely, to remember, to have emotional depth, space, and clarity. To be able to recognize their emotions and thoughts without becoming enmeshed with them, or victimized by them.</p>
+    <p>In the physical domain, I want them to be able to run, climb, jump, crawl. To be able to scramble up a mountain, to ford or swim a river, to swim across a lake, to protect themselves as well as those who are not capable of defending themselves.</p>
+    <p>I believe, in fact, I know this to be the clearest and most direct path to well-being. A deep, felt sense of competence, self-efficacy and agency, born of experience.</p>
+    <p>It's earned.</p>
+    <p>I want as much of the world to be available to them as possible.</p>
 
-    <h2>A standard for the new year</h2>
-    <p>Obviously, we are all chasing longevity. Unfortunately, we still die. It just looks further out, and better off, when we are fit. When I say longevity, I mean how long we stay capable.</p>
-    <p>None of us can know how many laps around the sun we have left.</p>
-    <p>Some of us have grandchildren to keep up with. Some of us are going to do endurance events, or jiu-jitsu tournaments. And some of us are just trying to get off the couch. But all of this is happening against the backdrop of life, in a physical world. Sometimes I feel we lose sight of the fact that all of this can go away. What will persist is the real world, the elements, the things that shaped us. The more capability we have, the deeper and richer and more robust our experience of that world becomes.</p>
-    <p>So in the beginning of this new year, I want to set a standard that we revisit.</p>
+    <h2>The new year</h2>
+    <p>There was a time when I couldn't walk up a flight of stairs. I had absolutely no idea what I was capable of.</p>
+    <p>I still don't.</p>
+    <p>Some of us have grandchildren to keep up with. Some of us are going to do endurance events, or jiu-jitsu tournaments. And some of us are just trying to get off the couch. So in the beginning of this new year, I want to set a standard that we revisit.</p>
     <p><strong>Once every six weeks, do something that stretches you.</strong> Something longer or harder than what you've been doing. Plan it. Prepare for it. Make it calculated, so it stretches you and doesn't hurt you. If you're managing an illness or an injury, plan it with your doctor or your coach.</p>
-    <p>Maybe that's a longer run than you've ever done. Maybe it's getting down on the ground and back up again. The fence line is in a different place for each of us. Push yours back.</p>
-
-    <h2>Where you start</h2>
-    <p>Aiming higher requires a plan. Without one, we get pushed in whatever direction the wind happens to be blowing that day. So before the year gets moving, sit down with these. Put some real thought into them, and write the answers down.</p>
-    <ul>
-      <li>What do I want to be capable of by the end of this year?</li>
-      <li>Who am I becoming?</li>
-      <li>What are one to three things that would force me to reach farther, or even scare me a little bit?</li>
-      <li>What is the first one, and what day is it?</li>
-    </ul>
-    <p>If you train with me, bring your answers to our first session of the year. We'll build the plan from there.</p>
-    <p>There are no shortcuts. We must do the work consistently. So let's lay the stones, one at a time, with intention. Then, six weeks later, ask the question again.</p>
+    <p>Maybe that's a longer run than you've ever done. Maybe it's getting down on the ground and back up again.</p>
+    <p>Then, six weeks later, ask the question again.</p>
     <p class="pull">What do I want to be capable of?</p>
 
     <form class="subscribe" action="https://app.kit.com/forms/10271778/subscriptions" method="POST" novalidate><p class="sr" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -1141,10 +1195,6 @@ footer.site a { color: var(--muted); }
       <p class="form-status" aria-live="polite"></p>
     </form>
 
-    <div class="sources">
-      <p class="eyebrow">Sources</p>
-      <p>Mitchell JH, Levine BD, McGuire DK. The Dallas Bed Rest and Training Study: revisited after 50 years. Circulation, 2019.</p>
-    </div>
   </div></section>
 </div>
 
@@ -1875,17 +1925,17 @@ footer.site a { color: var(--muted); }
   <section class="page-head"><div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h1>What this site collects, and why.</h1>
-    <p class="lead measure">Plain language, no fine print. Last updated November 30, 2026.</p>
+    <p class="lead measure">Plain language, no fine print. Last updated December 26, 2026.</p>
   </div></section>
 
   <section class="band"><div class="wrap">
     <ul class="checklist measure">
-      <li><strong>What I collect</strong><span class="muted">If you send a message through the contact form: your name, your email and what you write. If you sign up for the weekly email: your email address. That's all. There are no accounts, no payments, no tracking cookies and no analytics on this site.</span></li>
+      <li><strong>What I collect</strong><span class="muted">If you send a message through the contact form: your name, your email, what you write, and your phone number, town and training times if you give them. If you sign up for the weekly email: your email address. That's all. There are no accounts, no payments, no tracking cookies and no analytics on this site.</span></li>
       <li><strong>Why</strong><span class="muted">To answer you, and to send the weekly email you asked for. Nothing else.</span></li>
       <li><strong>Who handles it</strong><span class="muted">The site is hosted by Netlify, which receives form messages and passes them to me. The weekly email is sent through Kit, which keeps the subscriber list. The site's fonts load from Google Fonts.</span></li>
       <li><strong>What I never do</strong><span class="muted">Sell, rent or trade your information. Ever.</span></li>
       <li><strong>Leaving the list</strong><span class="muted">Every email has a one-click unsubscribe link at the bottom.</span></li>
-      <li><strong>Your information, your call</strong><span class="muted">To see, correct or delete anything I have about you, send a note through the <a href="#work">contact form</a>.</span></li>
+      <li><strong>Your information, your call</strong><span class="muted">To see, correct or delete anything I have about you, send a note through the <a href="#work/start">contact form</a>.</span></li>
       <li><strong>Health details</strong><span class="muted">Please don't send medical records or test results through the contact form. We'll go over that together, in person.</span></li>
     </ul>
   </div></section>
@@ -1932,7 +1982,7 @@ footer.site a { color: var(--muted); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Shane Niemeyer · Boulder County, Colorado</span>
-    <span><a href="#doctrine">Doctrine</a> · <a href="#process">Process</a> · <a href="#library">Library</a> · <a href="#writing">Writing</a> · <a href="#weekly">Weekly Email</a> · <a href="#providers">For Providers</a> · <a href="#privacy">Privacy</a></span>
+    <span><a href="#work">Coaching</a> · <a href="#doctrine">Doctrine</a> · <a href="#process">Process</a> · <a href="#library">Library</a> · <a href="#writing">Writing</a> · <a href="#weekly">Weekly Email</a> · <a href="#providers">For Providers</a> · <a href="#privacy">Privacy</a></span>
   </div>
 </footer>
 
@@ -1997,6 +2047,8 @@ footer.site a { color: var(--muted); }
       var t = document.getElementById(a.getAttribute('data-jump'));
       if (!t) return;
       e.preventDefault();
+      var want = a.getAttribute('data-interest'), sel = document.getElementById('c-interest');
+      if (want && sel) sel.value = want;
       t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });

@@ -11,7 +11,7 @@ sitemap.xml, robots.txt and 404.html.
 
 Edit src/site.html (and src/*.css), then run this and commit the output.
 """
-import argparse, html, os, re, shutil, sys
+import argparse, html, json, os, re, shutil, sys
 from datetime import date
 
 SITE = "https://shaneniemeyer.com"
@@ -19,16 +19,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Per-page share text. Anything missing falls back to the page's own heading and lead.
 META = {
-    "home": ("Shane Niemeyer · Training is the process of health",
-             "Strength and conditioning coach in Boulder County, Colorado. Training is not working out: it is structured, progressive and directed toward outcomes, and it changes who we are."),
+    "home": ("Personal Training & Strength Coaching in Boulder, CO | Shane Niemeyer",
+             "Personal training, strength and conditioning, and VO2 testing in Boulder County, Colorado. When we change what we are capable of, we change the world that is available to us."),
     "doctrine": ("The Doctrine · Shane Niemeyer",
                  "Training is not something we do a few hours a week. It is the process of health and wellbeing itself, built into the fabric of daily life."),
     "process": ("The Niemeyer Method · Shane Niemeyer",
                 "You don't find yourself. You create yourself, one choice, one action, one day at a time. How we locate each person, progress the load and train for a lifetime."),
     "evidence": ("The Evidence · Shane Niemeyer",
                  "The case for training as medicine. Every claim carries a source and a label: what kind of study it comes from, and how strong it is."),
-    "work": ("Work with Shane · Shane Niemeyer",
-             "Concierge coaching in person and online, VO2 and metabolic testing, retreats with Dr. Jill Carnahan, and speaking."),
+    "work": ("Personal Training, Coaching & VO2 Testing in Boulder County · Shane Niemeyer",
+             "Concierge personal training in Boulder County, Colorado, online coaching, and VO2 and resting metabolic rate testing. Join the waiting list or start a conversation."),
     "providers": ("For Providers · Shane Niemeyer",
                   "Exercise is medicine. This is how we practice it, alongside medical care and never in place of it."),
     "story": ("Story · Shane Niemeyer",
@@ -56,6 +56,24 @@ META = {
 }
 ARTICLES = {"capable", "never-easy-never-hard", "introduction", "meet-people-where-they-are"}
 
+
+# Tells search engines who this is and what area he serves.
+BUSINESS = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Shane Niemeyer",
+    "url": SITE + "/",
+    "image": SITE + "/share.png",
+    "email": "shane@shaneniemeyer.com",
+    "areaServed": {"@type": "AdministrativeArea", "name": "Boulder County, Colorado"},
+    "founder": {"@type": "Person", "name": "Shane Niemeyer", "jobTitle": "Strength and conditioning coach",
+                "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n} for n in
+                                  ("Certified Strength and Conditioning Specialist (CSCS), NSCA",
+                                   "Performance Enhancement Specialist (PES), NASM",
+                                   "Corrective Exercise Specialist (CES), NASM")]},
+    "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
+                   ("Personal training", "Online coaching", "VO2 testing", "Resting metabolic rate testing")],
+}
 
 NOINDEX = {"welcome"}  # pages kept out of search and the sitemap
 
@@ -99,6 +117,9 @@ def build(theme, out):
             if target in views:
                 return 'href="%s"%s' % ((root + path_of(target)) or "./", m.group(2) or "")
             return m.group(0)
+        # "#work/start" links to a spot on another page
+        text = re.sub(r'href="#([\w-]+)/([\w-]+)"',
+                      lambda m: 'href="%s#%s"' % (root + path_of(m.group(1)), m.group(2)), text)
         return re.sub(r'href="#([\w-]+)"(\s+data-jump="([\w-]+)")?', fix, text)
 
     def router_js(root):
@@ -138,6 +159,8 @@ def build(theme, out):
             '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">' % root,
             '<meta name="theme-color" content="%s">' % ("#14110F" if theme == "ember" else "#FFFFFF"),
         ]
+        if name in ("home", "work"):
+            meta.append('<script type="application/ld+json">%s</script>' % json.dumps(BUSINESS, ensure_ascii=False))
         if noindex:
             meta.append('<meta name="robots" content="noindex">')
         return ("<!doctype html>\n<html lang=\"en\">\n<head>\n" + "\n".join(meta) + "\n" + head_style + "\n"

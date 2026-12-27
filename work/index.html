@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Work with Shane · Shane Niemeyer</title>
-<meta name="description" content="Concierge coaching in person and online, VO2 and metabolic testing, retreats with Dr. Jill Carnahan, and speaking.">
+<title>Personal Training, Coaching &amp; VO2 Testing in Boulder County · Shane Niemeyer</title>
+<meta name="description" content="Concierge personal training in Boulder County, Colorado, online coaching, and VO2 and resting metabolic rate testing. Join the waiting list or start a conversation.">
 <link rel="canonical" href="https://shaneniemeyer.com/work/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shane Niemeyer">
-<meta property="og:title" content="Work with Shane · Shane Niemeyer">
-<meta property="og:description" content="Concierge coaching in person and online, VO2 and metabolic testing, retreats with Dr. Jill Carnahan, and speaking.">
+<meta property="og:title" content="Personal Training, Coaching &amp; VO2 Testing in Boulder County · Shane Niemeyer">
+<meta property="og:description" content="Concierge personal training in Boulder County, Colorado, online coaching, and VO2 and resting metabolic rate testing. Join the waiting list or start a conversation.">
 <meta property="og:url" content="https://shaneniemeyer.com/work/">
 <meta property="og:image" content="https://shaneniemeyer.com/share.png">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,7 @@
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#14110F">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Shane Niemeyer", "url": "https://shaneniemeyer.com/", "image": "https://shaneniemeyer.com/share.png", "email": "shane@shaneniemeyer.com", "areaServed": {"@type": "AdministrativeArea", "name": "Boulder County, Colorado"}, "founder": {"@type": "Person", "name": "Shane Niemeyer", "jobTitle": "Strength and conditioning coach", "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certified Strength and Conditioning Specialist (CSCS), NSCA"}, {"@type": "EducationalOccupationalCredential", "name": "Performance Enhancement Specialist (PES), NASM"}, {"@type": "EducationalOccupationalCredential", "name": "Corrective Exercise Specialist (CES), NASM"}]}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Personal training"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Online coaching"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "VO2 testing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Resting metabolic rate testing"}}]}</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -282,6 +283,15 @@ form.contact { display: grid; gap: 14px; background: var(--surface); border: 1px
 .checklist li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .checklist li strong { font-family: var(--display); font-weight: 700; }
 
+/* how we start: four steps in order */
+.starts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: st; }
+.starts li { counter-increment: st; border-top: 3px solid var(--accent); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.starts li::before { content: counter(st); font-family: var(--display); font-stretch: 120%; font-weight: 850; font-size: 1.7rem; line-height: 1; color: var(--accent); }
+@media (max-width: 920px) { .starts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .starts { grid-template-columns: 1fr; } }
+.lead-offer { grid-column: 1 / -1; border-top: 3px solid var(--accent); }
+#start { scroll-margin-top: 96px; }
+
 /* start-here ramp */
 .ramp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ramp div { border-top: 3px solid var(--accent); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
@@ -530,12 +540,12 @@ header.site { background: var(--surface); }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="primary" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="../work/" data-nav="work" aria-current="page">Coaching</a></li>
         <li><a href="../story/" data-nav="story">Story</a></li>
         <li><a href="../doctrine/" data-nav="doctrine">Doctrine</a></li>
         <li><a href="../process/" data-nav="process">Process</a></li>
         <li><a href="../library/" data-nav="library">Library</a></li>
         <li><a href="../writing/" data-nav="writing">Writing</a></li>
-        <li><a href="../work/" data-nav="work" aria-current="page">Work with Shane</a></li>
         <li><a href="../providers/" data-nav="providers">For Providers</a></li>
       </ul>
     </nav>
@@ -547,41 +557,44 @@ header.site { background: var(--surface); }
 <!-- ================= WORK ================= -->
 <div class="view" data-view="work">
   <section class="page-head"><div class="wrap">
-    <p class="eyebrow">Work with Shane</p>
+    <p class="eyebrow">Coaching &amp; testing · Boulder County, Colorado</p>
     <h1>You can feel and function much, much better.</h1>
-    <p class="lead measure">What you can achieve depends on where you start and what you aspire to. I work mostly with clients in their 50s through their 80s, and with athletes of every age.</p>
+    <p class="lead measure">What you can achieve depends on where you start and what you aspire to. I coach in person in Boulder County, and online. I work with every age. Most of my clients are in their 30s through their mid-80s, and I coach young athletes too.</p>
+    <div class="actions"><a class="btn primary" href="#start" data-jump="start">Start a conversation</a></div>
   </div></section>
 
   <section class="band"><div class="wrap offers">
-    <article class="offer">
-      <p class="eyebrow">Coaching</p>
+    <article class="offer lead-offer">
+      <p class="eyebrow">In person · Boulder County</p>
       <h2>Concierge coaching</h2>
-      <p>In person, with programming mapped out for your training on your own. Built around your time, your access and your preferences, and progressed for life.</p>
+      <p>One-on-one personal training, with programming mapped out for your training on your own. Built around your time, your access and your preferences, and progressed for life.</p>
+      <ul><li>Sessions in person, with me</li><li>Every workout in between, written for you</li><li>Strength and aerobic training, with recovery weeks built in</li><li>I work alongside your physician when you need it</li></ul>
+      <p>Prime session times run on a waiting list.</p>
+      <div class="actions"><a class="btn primary" href="#start" data-jump="start" data-interest="In-person coaching (waiting list)">Join the waiting list</a></div>
+    </article>
+    <article class="offer">
+      <p class="eyebrow">Online</p>
+      <h2>Online coaching</h2>
+      <p>The same method, wherever you train. I write your training every week, and we adjust it together as you adapt.</p>
+      <ul><li>Your workouts laid out in TrainingPeaks</li><li>Built around the time and equipment you have</li><li>Your feedback shapes the next week</li></ul>
+      <div class="actions"><a class="btn ghost" href="#start" data-jump="start" data-interest="Online coaching">Ask about online coaching</a></div>
     </article>
     <article class="offer">
       <p class="eyebrow">The Lab</p>
       <h2>Metabolic testing</h2>
       <p>VO2 and resting metabolic rate testing on a metabolic cart, with a full read of your substrate utilization: how your body uses fat and carbohydrate as intensity climbs.</p>
       <ul><li>Prepared for the test before you take it</li><li>Results turned into training zones</li><li>Re-tested as you progress</li></ul>
-    </article>
-    <article class="offer">
-      <p class="eyebrow">Retreats</p>
-      <h2>With Dr. Jill Carnahan</h2>
-      <p>Co-led with functional medicine physician Dr. Jill Carnahan. Metabolic testing, training and education, contemplative practice and nervous system regulation.</p>
-      <p class="cite-line"><span class="tag draft">Spring 2027 · dates TBA</span></p>
-    </article>
-    <article class="offer">
-      <p class="eyebrow">Speaking</p>
-      <h2>How far a human being can come</h2>
-      <p>Talks on transformation, training as medicine, and training for life after 40. For organizations, recovery communities, healthcare and athletes.</p>
+      <div class="actions"><a class="btn ghost" href="#start" data-jump="start" data-interest="Metabolic testing">Ask about testing</a></div>
     </article>
   </div></section>
 
-  <section class="band surface"><div class="wrap split">
+  <section class="band surface"><div class="wrap split" id="start">
     <div class="stack">
       <p class="eyebrow">Start here</p>
       <h2>Tell me where you are.</h2>
-      <p class="muted measure">A few lines is enough. We'll start from there.</p>
+      <p class="measure">A few lines are enough. We'll start from there.</p>
+      <h3 style="margin-top:1rem">How the waiting list works</h3>
+      <p class="muted measure">Tell me when you can train and what you want to be capable of. When a session time opens, I go to the list first and look for the right fit. If you don't want to wait, we can start with online coaching.</p>
     </div>
     <form class="contact" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="contact">
@@ -590,16 +603,45 @@ header.site { background: var(--surface); }
         <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
       </div>
-      <div class="field">
-        <label for="c-interest">I'm interested in</label>
-        <select id="c-interest" name="interest">
-          <option>Coaching</option><option>Metabolic testing</option><option>Retreats</option><option>Speaking</option><option>Referring a patient</option>
-        </select>
+      <div class="two">
+        <div class="field"><label for="c-phone">Phone (optional)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="c-town">Town (optional)</label><input id="c-town" name="town" autocomplete="address-level2"></div>
       </div>
-      <div class="field"><label for="c-msg">Where are you now, and where do you want to be?</label><textarea id="c-msg" name="message"></textarea></div>
+      <div class="two">
+        <div class="field">
+          <label for="c-interest">I'm interested in</label>
+          <select id="c-interest" name="interest">
+            <option>In-person coaching (waiting list)</option><option>Online coaching</option><option>Metabolic testing</option><option>Retreats</option><option>Speaking</option><option>Referring a patient</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-times">When you can train</label>
+          <select id="c-times" name="training-times">
+            <option>Flexible</option><option>Early morning</option><option>Mid-morning</option><option>Midday</option><option>Afternoon</option><option>Evening</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="c-msg">Where are you now, and what do you want to be capable of?</label><textarea id="c-msg" name="message" aria-describedby="c-note"></textarea></div>
+      <p class="muted" id="c-note">Please don't send medical records or test results here. We'll go over those together.</p>
       <div class="actions"><button class="btn primary" type="submit">Send</button></div>
       <p class="form-status" id="c-status" aria-live="polite"></p>
     </form>
+  </div></section>
+
+  <section class="band"><div class="wrap offers two-up">
+    <article class="offer">
+      <p class="eyebrow">Speaking</p>
+      <h2>How far a human being can come</h2>
+      <p>Talks on transformation, training as medicine, and training for life after 40. For organizations, recovery communities, healthcare and athletes.</p>
+      <div class="actions"><a class="btn ghost" href="#start" data-jump="start" data-interest="Speaking">Ask about speaking</a></div>
+    </article>
+    <article class="offer">
+      <p class="eyebrow">Retreats</p>
+      <h2>With Dr. Jill Carnahan</h2>
+      <p>Co-led with functional medicine physician Dr. Jill Carnahan. Metabolic testing, training and education, contemplative practice and nervous system regulation.</p>
+      <p class="cite-line"><span class="tag draft">Spring 2027 · dates TBA</span></p>
+      <div class="actions"><a class="btn ghost" href="#start" data-jump="start" data-interest="Retreats">Ask about retreats</a></div>
+    </article>
   </div></section>
 </div>
 
@@ -608,7 +650,7 @@ header.site { background: var(--surface); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Shane Niemeyer · Boulder County, Colorado</span>
-    <span><a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../weekly/">Weekly Email</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
+    <span><a href="../work/">Coaching</a> · <a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../weekly/">Weekly Email</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
   </div>
 </footer>
 
@@ -656,6 +698,8 @@ header.site { background: var(--surface); }
       var t = document.getElementById(a.getAttribute('data-jump'));
       if (!t) return;
       e.preventDefault();
+      var want = a.getAttribute('data-interest'), sel = document.getElementById('c-interest');
+      if (want && sel) sel.value = want;
       t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
