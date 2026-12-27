@@ -45,6 +45,8 @@ META = {
                      "Why no intervention reaches further than the pursuit of fitness through training."),
     "meet-people-where-they-are": ("Meet People Where They Are · The Niemeyer Method",
                                    "Locating the person, progressing the load, and periodizing for a lifetime of training."),
+    "weekly": ("The Weekly Email · Shane Niemeyer",
+               "One idea a week: the science, what we measure in the lab, and what it takes. No hacks. No shortcuts."),
     "welcome": ("You're in · Shane Niemeyer",
                 "You're subscribed to Shane Niemeyer's weekly email."),
     "privacy": ("Privacy · Shane Niemeyer",
