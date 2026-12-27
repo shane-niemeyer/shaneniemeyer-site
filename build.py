@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Per-page share text. Anything missing falls back to the page's own heading and lead.
 META = {
-    "home": ("Shane Niemeyer · Personal Training & Strength Coaching, Boulder County, Colorado",
+    "home": ("Personal Training & Strength Coaching in Boulder, CO | Shane Niemeyer",
              "Personal training, strength and conditioning, and VO2 testing in Boulder County, Colorado. When we change what we are capable of, we change the world that is available to us."),
     "doctrine": ("The Doctrine · Shane Niemeyer",
                  "Training is not something we do a few hours a week. It is the process of health and wellbeing itself, built into the fabric of daily life."),
@@ -57,12 +57,16 @@ ARTICLES = {"never-easy-never-hard", "introduction", "meet-people-where-they-are
 BUSINESS = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Shane Niemeyer Strength & Conditioning",
+    "name": "Shane Niemeyer",
     "url": SITE + "/",
     "image": SITE + "/share.png",
     "email": "shane@shaneniemeyer.com",
     "areaServed": {"@type": "AdministrativeArea", "name": "Boulder County, Colorado"},
-    "founder": {"@type": "Person", "name": "Shane Niemeyer", "jobTitle": "Strength and conditioning coach"},
+    "founder": {"@type": "Person", "name": "Shane Niemeyer", "jobTitle": "Strength and conditioning coach",
+                "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n} for n in
+                                  ("Certified Strength and Conditioning Specialist (CSCS), NSCA",
+                                   "Performance Enhancement Specialist (PES), NASM",
+                                   "Corrective Exercise Specialist (CES), NASM")]},
     "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
                    ("Personal training", "Online coaching", "VO2 testing", "Resting metabolic rate testing")],
 }
