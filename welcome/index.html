@@ -525,6 +525,12 @@ header.site { background: var(--surface); }
 .record { border-top-color: var(--accent); }
 .btn.primary:hover { filter: brightness(1.08); }
 
+/* the weekly signup page: keep the email box in view on a phone */
+.hero.moment h1.weekly-h { font-size: clamp(2.2rem, 6.4vw, 3.9rem); }
+[data-view="weekly"] .hero.moment { padding-block: clamp(40px, 7vw, 88px); }
+[data-view="weekly"] .subscribe { padding: 0; border: 0; background: none; }
+[data-view="weekly"] .sub-row input { background: #211C18; border-color: #5A4F46; }
+
 </style>
 </head>
 <body>
@@ -558,9 +564,9 @@ header.site { background: var(--surface); }
   <section class="band"><div class="wrap">
     <div class="section-head"><p class="eyebrow">While you wait for the first one</p><h2>Start here.</h2></div>
     <div class="shelf">
+      <a href="../capable/"><p class="eyebrow">Writing</p><h3>Capable</h3><p class="muted">When we reclaim what's been lost, it changes who we are.</p><span class="go">Read &rarr;</span></a>
       <a href="../introduction/"><p class="eyebrow">Introduction</p><h3>Training is the process of health</h3><p class="muted">Why no intervention reaches further than the pursuit of fitness through training.</p><span class="go">Read &rarr;</span></a>
       <a href="../meet-people-where-they-are/"><p class="eyebrow">The Niemeyer Method</p><h3>Meet people where they are</h3><p class="muted">Locating the person, progressing the load, and periodizing for a lifetime of training.</p><span class="go">Read &rarr;</span></a>
-      <a href="../never-easy-never-hard/"><p class="eyebrow">Writing</p><h3>Never truly easy. Never truly hard.</h3><p class="muted">Most of us train in the middle. It feels productive. It keeps us stuck.</p><span class="go">Read &rarr;</span></a>
     </div>
   </div></section>
 </div>
@@ -570,13 +576,13 @@ header.site { background: var(--surface); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Shane Niemeyer · Boulder County, Colorado</span>
-    <span><a href="../work/">Coaching</a> · <a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
+    <span><a href="../work/">Coaching</a> · <a href="../doctrine/">Doctrine</a> · <a href="../process/">Process</a> · <a href="../library/">Library</a> · <a href="../writing/">Writing</a> · <a href="../weekly/">Weekly Email</a> · <a href="../providers/">For Providers</a> · <a href="../privacy/">Privacy</a></span>
   </div>
 </footer>
 
 <script>
 (function () {
-  var ROOT = '../', PAGES = ['home','doctrine','process','evidence','work','providers','story','writing','capable','never-easy-never-hard','library','introduction','meet-people-where-they-are','exercises','privacy','welcome'];
+  var ROOT = '../', PAGES = ['home','doctrine','process','evidence','work','providers','story','writing','capable','never-easy-never-hard','library','introduction','meet-people-where-they-are','exercises','privacy','weekly','welcome'];
   var legacy = (location.hash || '').slice(1);
   if (PAGES.indexOf(legacy) > -1) location.replace(ROOT + (legacy === 'home' ? '' : legacy + '/'));
 
