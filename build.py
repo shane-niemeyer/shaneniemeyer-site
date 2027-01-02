@@ -11,6 +11,7 @@ sitemap.xml, robots.txt and 404.html.
 
 Edit src/site.html (and src/*.css), then run this and commit the output.
 """
+import hashlib
 import argparse, html, json, os, re, shutil, sys
 from datetime import date
 
@@ -21,25 +22,25 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 META = {
     "home": ("Personal Training & Strength Coaching in Boulder, CO | Shane Niemeyer",
              "Personal training, strength and conditioning, and VO2 testing in Boulder County, Colorado. When we change what we are capable of, we change the world that is available to us."),
-    "doctrine": ("The Doctrine · Shane Niemeyer",
+    "doctrine": ("The Doctrine: Training Is a Way of Being | Shane Niemeyer",
                  "Training is not something we do a few hours a week. It is the process of health and wellbeing itself, built into the fabric of daily life."),
-    "process": ("The Niemeyer Method · Shane Niemeyer",
+    "process": ("The Niemeyer Method: Strength & Aerobic Training for Life",
                 "You don't find yourself. You create yourself, one choice, one action, one day at a time. How we locate each person, progress the load and train for a lifetime."),
-    "evidence": ("The Evidence · Shane Niemeyer",
+    "evidence": ("Exercise as Medicine: The Evidence | Shane Niemeyer",
                  "The case for training as medicine. Every claim carries a source and a label: what kind of study it comes from, and how strong it is."),
-    "work": ("Personal Training, Coaching & VO2 Testing in Boulder County · Shane Niemeyer",
-             "Concierge personal training in Boulder County, Colorado, online coaching, and VO2 and resting metabolic rate testing. Join the waiting list or start a conversation."),
-    "providers": ("For Providers · Shane Niemeyer",
-                  "Exercise is medicine. This is how we practice it, alongside medical care and never in place of it."),
-    "story": ("Story · Shane Niemeyer",
-              "From a prison cell to the lava fields of Kona. How far one human being can come, and what it takes."),
-    "writing": ("Writing · Shane Niemeyer",
+    "work": ("Personal Training & VO2 Testing in Boulder, CO | Shane Niemeyer",
+             "One-on-one personal training in Boulder, Colorado, for every age. Most of my clients are in their 30s through their mid-80s. VO2 and metabolic testing, and online coaching."),
+    "providers": ("Exercise Referrals for Boulder Physicians | Shane Niemeyer",
+                  "Exercise is medicine. This is how we practice it, alongside medical care: screening first, VO2 and metabolic testing, and outcomes reported back to you."),
+    "story": ("From a Prison Cell to Kona: The Story of Shane Niemeyer",
+              "From a prison cell to the lava fields of Kona. Strength coach, five-time Kona qualifier and author of The Hurt Artist, on how far one human being can come."),
+    "writing": ("Writing on Training, Health & Capability | Shane Niemeyer",
                 "One idea a week: a principle from the doctrine, the science behind it, and what it looks like in practice."),
-    "capable": ("Capable · Shane Niemeyer",
+    "capable": ("Capable: What Do We Want to Be Capable Of? | Shane Niemeyer",
                 "When we reclaim what's been lost, it changes who we are. A standard for the new year: once every six weeks, do something that stretches you."),
-    "never-easy-never-hard": ("Never truly easy. Never truly hard. · Shane Niemeyer",
-                              "Most of us train in the middle. It feels productive. It keeps us stuck."),
-    "library": ("The Library · Shane Niemeyer",
+    "never-easy-never-hard": ("Polarized Training: Never Truly Easy, Never Truly Hard",
+                              "Most of us train in the middle. It feels productive. It keeps us stuck. Why around 80% of our training time is easy, and the hard days are truly hard."),
+    "library": ("Exercise as Medicine: The Library | Shane Niemeyer",
                 "From the cell to the whole human being. The book, the modules and the exercise library: how training transforms us, with the evidence behind every claim."),
     "introduction": ("Introduction: Training Is the Process of Health · Shane Niemeyer",
                      "Why no intervention reaches further than the pursuit of fitness through training."),
@@ -51,29 +52,67 @@ META = {
                 "You're subscribed to Shane Niemeyer's weekly email."),
     "privacy": ("Privacy · Shane Niemeyer",
                 "What this site collects, why, and what happens to it. Plain language, no fine print."),
-    "exercises": ("Exercise Library · Shane Niemeyer",
+    "exercises": ("Exercise Library: Every Movement on a Ladder | Shane Niemeyer",
                   "Every movement sits on a ladder, with a first rung anyone can stand on and a path to the top."),
 }
 ARTICLES = {"capable", "never-easy-never-hard", "introduction", "meet-people-where-they-are"}
 
 
-# Tells search engines who this is and what area he serves.
+# First published. Shown to search engines on the article pages.
+PUBLISHED = {"capable": "2026-12-27", "never-easy-never-hard": "2026-11-14",
+             "introduction": "2026-11-14", "meet-people-where-they-are": "2026-11-14"}
+
+# Tells search engines who Shane is, and that these other pages are the same man.
+PERSON = {
+    "@type": "Person",
+    "@id": SITE + "/#shane",
+    "name": "Shane Niemeyer",
+    "url": SITE + "/story/",
+    "jobTitle": "Strength and conditioning coach",
+    "description": "Strength and conditioning coach in Boulder, Colorado, speaker, and author of The Hurt Artist.",
+    "knowsAbout": ["Strength and conditioning", "Exercise as medicine", "Aerobic training", "VO2 testing",
+                   "Training for older adults", "Endurance training"],
+    "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n} for n in
+                      ("Certified Strength and Conditioning Specialist (CSCS), NSCA",
+                       "Performance Enhancement Specialist (PES), NASM",
+                       "Corrective Exercise Specialist (CES), NASM")],
+    "sameAs": ["https://www.youtube.com/@shaneniemeyer",
+               "https://us.macmillan.com/author/shaneniemeyer",
+               "https://www.goodreads.com/author/show/7246414.Shane_Niemeyer",
+               "https://www.athlinks.com/athletes/130394213"],
+}
+
+# Tells search engines what the business is and what area it serves.
 BUSINESS = {
-    "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": SITE + "/#business",
     "name": "Shane Niemeyer",
     "url": SITE + "/",
     "image": SITE + "/share.png",
     "email": "shane@shaneniemeyer.com",
-    "areaServed": {"@type": "AdministrativeArea", "name": "Boulder County, Colorado"},
-    "founder": {"@type": "Person", "name": "Shane Niemeyer", "jobTitle": "Strength and conditioning coach",
-                "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n} for n in
-                                  ("Certified Strength and Conditioning Specialist (CSCS), NSCA",
-                                   "Performance Enhancement Specialist (PES), NASM",
-                                   "Corrective Exercise Specialist (CES), NASM")]},
+    "areaServed": [{"@type": "City", "name": "Boulder, Colorado"},
+                   {"@type": "AdministrativeArea", "name": "Boulder County, Colorado"}],
+    "founder": {"@id": SITE + "/#shane"},
     "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
                    ("Personal training", "Online coaching", "VO2 testing", "Resting metabolic rate testing")],
 }
+
+
+def schema(name, h1, desc, canonical, modified):
+    """The structured data for one page, or None."""
+    if name in ("home", "work"):
+        graph = [BUSINESS, PERSON]
+    elif name == "story":
+        graph = [{"@type": "ProfilePage", "url": canonical, "mainEntity": {"@id": PERSON["@id"]}}, PERSON,
+                 {"@type": "Book", "name": "The Hurt Artist", "author": {"@id": PERSON["@id"]}}]
+    elif name in PUBLISHED:
+        graph = [{"@type": "Article", "headline": h1, "description": desc, "mainEntityOfPage": canonical,
+                  "image": SITE + "/share.png", "datePublished": PUBLISHED[name], "dateModified": modified,
+                  "author": {"@id": PERSON["@id"]}, "publisher": {"@id": PERSON["@id"]}}, PERSON]
+    else:
+        return None
+    return {"@context": "https://schema.org", "@graph": graph}
+
 
 NOINDEX = {"welcome"}  # pages kept out of search and the sitemap
 
@@ -128,7 +167,7 @@ def build(theme, out):
                 "  if (PAGES.indexOf(legacy) > -1) location.replace(ROOT + (legacy === 'home' ? '' : legacy + '/'));\n"
                 % (root or "./", "[" + ",".join("'%s'" % n for n in names) + "]"))
 
-    def page(name, block, root, canonical, title, desc, og_type="website", noindex=False):
+    def page(name, block, root, canonical, title, desc, og_type="website", noindex=False, data=None):
         section = re.search(r'data-section="([^"]+)"', block)
         section = section.group(1) if section else name
         top = links(shell_top, root)
@@ -159,8 +198,8 @@ def build(theme, out):
             '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">' % root,
             '<meta name="theme-color" content="%s">' % ("#14110F" if theme == "ember" else "#FFFFFF"),
         ]
-        if name in ("home", "work"):
-            meta.append('<script type="application/ld+json">%s</script>' % json.dumps(BUSINESS, ensure_ascii=False))
+        if data:
+            meta.append('<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False))
         if noindex:
             meta.append('<meta name="robots" content="noindex">')
         return ("<!doctype html>\n<html lang=\"en\">\n<head>\n" + "\n".join(meta) + "\n" + head_style + "\n"
@@ -168,6 +207,19 @@ def build(theme, out):
                 + top + "\n\n" + block + "\n\n" + bottom.rstrip() + "\n</body>\n</html>\n")
 
     os.makedirs(out, exist_ok=True)
+    # When each page's words last changed. A page keeps its date until its text changes,
+    # so the sitemap tells search engines the truth about what is new.
+    stamp_file = os.path.join(HERE, "src", "lastmod.json")
+    stamps = json.load(open(stamp_file, encoding="utf-8")) if os.path.exists(stamp_file) else {}
+    for name in names:
+        text = " ".join(re.sub(r"<[^>]+>", " ", views[name]).split())
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+        if stamps.get(name, {}).get("hash") != digest:
+            stamps[name] = {"hash": digest, "date": date.today().isoformat()}
+    with open(stamp_file, "w", encoding="utf-8") as f:
+        json.dump(stamps, f, indent=1, sort_keys=True)
+        f.write("\n")
+
     for name in names:
         root = "" if name == "home" else "../"
         h1 = re.sub("<.*?>", "", re.search(r"<h1[^>]*>(.*?)</h1>", views[name], re.S).group(1)).strip()
@@ -178,7 +230,8 @@ def build(theme, out):
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page(name, views[name], root, canonical, title, desc,
                          "article" if name in ARTICLES else "website",
-                         noindex=(name in NOINDEX)))
+                         noindex=(name in NOINDEX),
+                         data=schema(name, html.unescape(h1), desc, canonical, stamps[name]["date"])))
 
     nf = ('<div class="view" data-view="404">\n  <section class="hero moment"><div class="wrap"><div class="copy">\n'
           '    <p class="eyebrow">404</p>\n    <h1>Nothing here.</h1>\n'
@@ -189,11 +242,10 @@ def build(theme, out):
         f.write(page("404", nf, "/", SITE + "/404.html", "Not found · Shane Niemeyer",
                      "That page moved or never existed.", noindex=True))
 
-    today = date.today().isoformat()
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for n in [n for n in names if n not in NOINDEX]:
-            f.write("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n" % (SITE, path_of(n), today))
+            f.write("  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n" % (SITE, path_of(n), stamps[n]["date"]))
         f.write("</urlset>\n")
     with open(os.path.join(out, "robots.txt"), "w") as f:
         f.write("User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: %s/sitemap.xml\n" % SITE)
