@@ -1,0 +1,70 @@
+{
+ "capable": {
+  "date": "2026-12-27",
+  "hash": "78af9b1263e269f0"
+ },
+ "doctrine": {
+  "date": "2026-12-25",
+  "hash": "08a52489e649bfcb"
+ },
+ "evidence": {
+  "date": "2026-12-25",
+  "hash": "fd446817519ab916"
+ },
+ "exercises": {
+  "date": "2026-11-18",
+  "hash": "7e93e0476670ff33"
+ },
+ "home": {
+  "date": "2026-12-27",
+  "hash": "d542127cb1960abf"
+ },
+ "introduction": {
+  "date": "2026-12-25",
+  "hash": "73ce5eab56ba4113"
+ },
+ "library": {
+  "date": "2026-11-30",
+  "hash": "dba040532bb2fbf8"
+ },
+ "meet-people-where-they-are": {
+  "date": "2026-12-25",
+  "hash": "ea04ddd25358737a"
+ },
+ "never-easy-never-hard": {
+  "date": "2026-12-25",
+  "hash": "8597a93ca799bab5"
+ },
+ "privacy": {
+  "date": "2026-12-27",
+  "hash": "e070a2ab9b8b4b1c"
+ },
+ "process": {
+  "date": "2026-12-25",
+  "hash": "4a12bd36d64c5d4c"
+ },
+ "providers": {
+  "date": "2026-12-27",
+  "hash": "e70e635061258b42"
+ },
+ "story": {
+  "date": "2026-11-18",
+  "hash": "bd1e2b7a397bc525"
+ },
+ "weekly": {
+  "date": "2026-12-27",
+  "hash": "043f4ca1972ea243"
+ },
+ "welcome": {
+  "date": "2026-12-27",
+  "hash": "3fc0d88bd71b8831"
+ },
+ "work": {
+  "date": "2026-12-27",
+  "hash": "53037586f3803101"
+ },
+ "writing": {
+  "date": "2026-12-27",
+  "hash": "1debd37ac1cd527a"
+ }
+}
